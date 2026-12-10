@@ -1,0 +1,32 @@
+paths:
+  raw_dir: data/raw
+  parquet_dir: data/parquet
+  audit_dir: reports/audit
+time:
+  seconds_per_hour: 3600
+  seconds_per_day: 86400
+  n_days: 58
+sources:
+  auth:
+    file: auth.txt.gz
+    columns: [time, src_user, dst_user, src_comp, dst_comp, auth_type, logon_type, auth_orient, outcome]
+    int_columns: [time]
+  proc:
+    file: proc.txt.gz
+    columns: [time, user, comp, proc_name, start_end]
+    int_columns: [time]
+  flows:
+    file: flows.txt.gz
+    columns: [time, duration, src_comp, src_port, dst_comp, dst_port, protocol, packets, bytes]
+    int_columns: [time, duration, packets, bytes]   # ports stay strings (e.g. "N10451" or "80"); protocol stays string for now
+  dns:
+    file: dns.txt.gz
+    columns: [time, src_comp, resolved_comp]
+    int_columns: [time]
+  redteam:
+    file: redteam.txt.gz
+    columns: [time, user, src_comp, dst_comp]
+    int_columns: [time]
+parquet:
+  compression: zstd
+  row_group_size: 2000000

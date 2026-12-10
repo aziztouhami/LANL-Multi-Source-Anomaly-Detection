@@ -1,0 +1,35 @@
+Parquet verification  (parquet-dir=data/parquet)
+
+source    check   result detail
+----------------------------------------------------------------------------------------------------
+auth      schema  PASS   time:Int64, src_user:String, dst_user:String, src_comp:String, dst_comp:String, auth_type:String, logon_type:String, auth_orient:String, outcome:String, day:Int64
+auth      rows    PASS   parquet=1,051,430,459 rows_written=1,051,430,459 rows_read=1,051,430,459 malformed=0
+auth      time    PASS   parquet=[1, 5011199] success=[1, 5011199]
+auth      day     PASS   rows with day != time//86400: 0
+auth      head    PASS   5 rows identical
+
+proc      schema  PASS   time:Int64, user:String, comp:String, proc_name:String, start_end:String, day:Int64
+proc      rows    PASS   parquet=426,045,096 rows_written=426,045,096 rows_read=426,045,096 malformed=0
+proc      time    PASS   parquet=[1, 5011199] success=[1, 5011199]
+proc      day     PASS   rows with day != time//86400: 0
+proc      head    PASS   5 rows identical
+
+flows     schema  PASS   time:Int64, duration:Int64, src_comp:String, src_port:String, dst_comp:String, dst_port:String, protocol:String, packets:Int64, bytes:Int64, day:Int64
+flows     rows    PASS   parquet=129,977,412 rows_written=129,977,412 rows_read=129,977,412 malformed=0
+flows     time    PASS   parquet=[1, 3126928] success=[1, 3126928]
+flows     day     PASS   rows with day != time//86400: 0
+flows     head    PASS   5 rows identical
+
+dns       schema  PASS   time:Int64, src_comp:String, resolved_comp:String, day:Int64
+dns       rows    PASS   parquet=40,821,591 rows_written=40,821,591 rows_read=40,821,591 malformed=0
+dns       time    PASS   parquet=[2, 5011199] success=[2, 5011199]
+dns       day     PASS   rows with day != time//86400: 0
+dns       head    PASS   5 rows identical
+
+redteam   schema  PASS   time:Int64, user:String, src_comp:String, dst_comp:String, day:Int64
+redteam   rows    PASS   parquet=749 rows_written=749 rows_read=749 malformed=0
+redteam   time    PASS   parquet=[150885, 2557047] success=[150885, 2557047]
+redteam   day     PASS   rows with day != time//86400: 0
+redteam   head    PASS   5 rows identical
+
+SUMMARY: auth=PASS  proc=PASS  flows=PASS  dns=PASS  redteam=PASS   OVERALL=PASS

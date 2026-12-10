@@ -1,0 +1,94 @@
+{
+  "split_hash": "67cc2c080d1e505893ea5d9e144b56e657fdac4a2477aa69ef3558044922c66c",
+  "created_utc": "2026-11-17T18:58:04+00:00",
+  "debug_days": 0,
+  "train_hours": [
+    0,
+    192
+  ],
+  "train_days_read": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "special_tokens": {
+    "PAD": 0,
+    "UNK": 1,
+    "CLS": 2,
+    "MASK": 3
+  },
+  "first_real_token": 4,
+  "proc": {
+    "K": 801,
+    "train_events": 50787469,
+    "train_coverage": 0.9950017198139959,
+    "distinct_in_train": 13423,
+    "below_min_count": 7361,
+    "coverage_target_reached": true,
+    "capped": false,
+    "min_count": 5,
+    "coverage_target": 0.995,
+    "max_size": 2000,
+    "vocab_size_with_specials": 805
+  },
+  "dns": {
+    "K": 557,
+    "train_events": 475817,
+    "train_coverage": 0.9950106868817213,
+    "distinct_in_train": 1414,
+    "below_min_count": 672,
+    "coverage_target_reached": true,
+    "capped": false,
+    "min_count": 5,
+    "coverage_target": 0.995,
+    "max_size": 2000,
+    "vocab_size_with_specials": 561
+  },
+  "port_buckets": [
+    "PORT_445",
+    "PORT_389",
+    "PORT_80",
+    "PORT_137",
+    "PORT_88",
+    "PORT_139",
+    "PORT_135",
+    "PORT_443",
+    "PORT_22",
+    "WELLKNOWN_OTHER",
+    "REGISTERED_OTHER",
+    "DYNAMIC_OTHER",
+    "ANON"
+  ],
+  "n_port_buckets": 13,
+  "port_bucket_map_rows": 75282,
+  "ports_in_mapping_table": 75282,
+  "train_activity": {
+    "computers": 17684,
+    "seen_in_train": 14869,
+    "seen_in_train_auth": 13807
+  },
+  "train_edges": {
+    "edges": 209907,
+    "events": 61310937
+  },
+  "hashes": {
+    "proc_vocab": "82d7c0205779d678e8febb02c7e90230848ef85eda19643287031f4758e4663a",
+    "dns_vocab": "99b2ac1af40a1d991f0d31f27f2e82d36e485d9984d7cd7c5aa976af45e5d357",
+    "port_bucket_map": "e077bb22513fd75390c6ffc37014f3e2d049ec75f3bd39ab2ad5a407dd845578",
+    "train_activity": "494ab91b5932727be7be9e7810b08de25c16477246ddfb1020b1e8a4aa12a898",
+    "train_edges": "dd4194f0644aa5706d102d047b2dd26d67a5389d411cb425e9ab4115052daa44"
+  },
+  "elapsed_sec": 9.5,
+  "deterministic_vs_previous_run": {
+    "proc_vocab": true,
+    "dns_vocab": true,
+    "port_bucket_map": true,
+    "train_activity": true,
+    "train_edges": true
+  }
+}

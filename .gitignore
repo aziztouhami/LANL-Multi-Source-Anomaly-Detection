@@ -1,0 +1,27 @@
+# Data and large artifacts are never versioned (anchored with "/" so src/data/ is NOT ignored)
+/data/
+/deliverables/
+/checkpoints/*
+!/checkpoints/.gitkeep
+*_debug/
+*.parquet
+*.npz
+*.pt
+*.pkl
+*.zip
+*.gz
+*.log
+*.out
+
+# Python and editor files
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+.idea/
+
+# Credentials and personal settings
+kaggle.json
+dataset-metadata.json
+.env

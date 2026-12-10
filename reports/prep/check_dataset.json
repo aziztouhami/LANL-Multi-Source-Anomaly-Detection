@@ -1,0 +1,376 @@
+{
+  "results": [
+    [
+      "causality",
+      "PASS",
+      "1344 samples over all splits: every context hour < t; mutating hour-30 edge_attr/node_x/proc/dns/flows leaves inputs identical=True and targets identical=True; the target loader reads only edge_index + host_comp_ids of hour t"
+    ],
+    [
+      "reindexing",
+      "PASS",
+      "10 hours [14, 17, 86, 406, 519, 540, 568, 660, 684, 744]: edges/proc/dns/flows map back to the raw comp_ids after dropping 245 of 103,994 host-hours (0.24%) without any source; edge counts unchanged"
+    ],
+    [
+      "normalisation",
+      "PASS",
+      "train hours 0-191, before clipping, constant columns dropped: max|mean| / max|std-1| = node_x 8.4e-08/5.0e-08, edge_attr 9.7e-08/5.9e-08, proc_scalars 7.7e-08/7.8e-08, dns_scalars 1.1e-07/4.7e-08, flow_x 2.6e-08/6.7e-08, flow_scalars 8.6e-08/3.5e-08 | share of values clipped at \u00b110: node_x 0.1375%, edge_attr 0.0531%, proc_scalars 0.0234%, dns_scalars 0.0733%, flow_x 0.1471%, flow_scalars 0.0000%"
+    ],
+    [
+      "negative_sampler",
+      "PASS",
+      "checked on 9 train/val hours: no self-loops, no collision with hour-t edges, deterministic per (seed, epoch, t), different across epochs, historical negatives have first_hour < t and are absent at t | historical slots filled with uniform: train 35.1% (first target 43.4%), val 24.6%"
+    ],
+    [
+      "score_order",
+      "PASS",
+      "10 hours [192, 220, 227, 251, 310, 315, 486, 556, 680, 800]: score-mode edges have the same number and order as the npz edge_index (aligns with the per-hour evaluation arrays of step 7)"
+    ],
+    [
+      "shapes_finite",
+      "PASS",
+      "one sample per split (W=24): shapes consistent with the spec, all float tensors finite"
+    ],
+    [
+      "smoke_forward_backward",
+      "PASS",
+      "untrained dummy module on cpu: forward + backward on one train sample (361,977 target pairs) without errors (plumbing only; no results)"
+    ],
+    [
+      "performance",
+      "PASS",
+      "cold 9.51 s, warm 0.533 s/sample; workers=0: 1.56 samples/s steady, first 9.6 s, peak RAM 2.18 GB; workers=2: 1.21 samples/s steady, first 25.9 s, peak RAM 5.21 GB; workers=4: free RAM fell below 0.7 GB after 1 samples (started with 4.2 GB free); peak 6.31 GB"
+    ]
+  ],
+  "hosts_dropped_share": 0.002355905148373945,
+  "norm_train": {
+    "node_x": {
+      "max_abs_mean": 8.410524143950156e-08,
+      "max_abs_std_minus_1": 4.9962844972384346e-08,
+      "share_clipped": 0.0013746554313426318
+    },
+    "edge_attr": {
+      "max_abs_mean": 9.654676137845038e-08,
+      "max_abs_std_minus_1": 5.872169883680556e-08,
+      "share_clipped": 0.0005307427603542776
+    },
+    "proc_scalars": {
+      "max_abs_mean": 7.697554173675937e-08,
+      "max_abs_std_minus_1": 7.796537149218352e-08,
+      "share_clipped": 0.00023441983885033653
+    },
+    "dns_scalars": {
+      "max_abs_mean": 1.1175610117241506e-07,
+      "max_abs_std_minus_1": 4.715700874236006e-08,
+      "share_clipped": 0.0007333553339933531
+    },
+    "flow_x": {
+      "max_abs_mean": 2.5558135437827664e-08,
+      "max_abs_std_minus_1": 6.746257330547678e-08,
+      "share_clipped": 0.0014714302128649255
+    },
+    "flow_scalars": {
+      "max_abs_mean": 8.639304592359889e-08,
+      "max_abs_std_minus_1": 3.5128832065467464e-08,
+      "share_clipped": 0.0
+    }
+  },
+  "per_split": {
+    "train": {
+      "samples": 168,
+      "target_hours": [
+        24,
+        192
+      ],
+      "mean_positives_or_edges": 42839.19642857143,
+      "mean_negatives": 428391.96428571426,
+      "mean_share_hist_slots_filled_uniform": 0.3512787556678876,
+      "share_hist_filled_first_target": 0.4341811772571185,
+      "mean_hist_candidates": 130424.61309523809
+    },
+    "val": {
+      "samples": 48,
+      "target_hours": [
+        192,
+        240
+      ],
+      "mean_positives_or_edges": 48173.604166666664,
+      "mean_negatives": 481736.0416666667,
+      "mean_share_hist_slots_filled_uniform": 0.2460767455391469,
+      "share_hist_filled_first_target": 0.18409250344710806,
+      "mean_hist_candidates": 174709.91666666666
+    },
+    "test_T1": {
+      "samples": 120,
+      "target_hours": [
+        240,
+        360
+      ],
+      "mean_positives_or_edges": 44925.28333333333,
+      "mean_negatives": null,
+      "mean_share_hist_slots_filled_uniform": null,
+      "share_hist_filled_first_target": null,
+      "mean_hist_candidates": null
+    },
+    "test_T2": {
+      "samples": 360,
+      "target_hours": [
+        360,
+        720
+      ],
+      "mean_positives_or_edges": 44414.425,
+      "mean_negatives": null,
+      "mean_share_hist_slots_filled_uniform": null,
+      "share_hist_filled_first_target": null,
+      "mean_hist_candidates": null
+    },
+    "test": {
+      "samples": 480,
+      "target_hours": [
+        240,
+        720
+      ],
+      "mean_positives_or_edges": 44542.13958333333,
+      "mean_negatives": null,
+      "mean_share_hist_slots_filled_uniform": null,
+      "share_hist_filled_first_target": null,
+      "mean_hist_candidates": null
+    },
+    "quiet": {
+      "samples": 168,
+      "target_hours": [
+        720,
+        888
+      ],
+      "mean_positives_or_edges": 46552.51190476191,
+      "mean_negatives": null,
+      "mean_share_hist_slots_filled_uniform": null,
+      "share_hist_filled_first_target": null,
+      "mean_hist_candidates": null
+    }
+  },
+  "train_sample_shapes": {
+    "t": 108,
+    "context_len": 24,
+    "context_hour_example": {
+      "host_comp_ids": [
+        [
+          9260
+        ],
+        "int64"
+      ],
+      "node_x": [
+        [
+          9260,
+          26
+        ],
+        "float32"
+      ],
+      "host_masks": [
+        [
+          9260,
+          4
+        ],
+        "bool"
+      ],
+      "source_available": [
+        [
+          4
+        ],
+        "bool"
+      ],
+      "time_idx": [
+        [
+          3
+        ],
+        "int64"
+      ],
+      "edge_index": [
+        [
+          2,
+          33633
+        ],
+        "int64"
+      ],
+      "edge_attr": [
+        [
+          33633,
+          28
+        ],
+        "float32"
+      ],
+      "proc_tokens": [
+        [
+          4851,
+          129
+        ],
+        "int32"
+      ],
+      "proc_start_end": [
+        [
+          4851,
+          129
+        ],
+        "int32"
+      ],
+      "proc_user_cat": [
+        [
+          4851,
+          129
+        ],
+        "int32"
+      ],
+      "proc_pad_mask": [
+        [
+          4851,
+          129
+        ],
+        "bool"
+      ],
+      "proc_host_idx": [
+        [
+          4851
+        ],
+        "int64"
+      ],
+      "proc_scalars": [
+        [
+          4851,
+          5
+        ],
+        "float32"
+      ],
+      "dns_tokens": [
+        [
+          450,
+          33
+        ],
+        "int32"
+      ],
+      "dns_pad_mask": [
+        [
+          450,
+          33
+        ],
+        "bool"
+      ],
+      "dns_host_idx": [
+        [
+          450
+        ],
+        "int64"
+      ],
+      "dns_scalars": [
+        [
+          450,
+          3
+        ],
+        "float32"
+      ],
+      "flow_x": [
+        [
+          5490,
+          60,
+          27
+        ],
+        "float16"
+      ],
+      "flow_host_idx": [
+        [
+          5490
+        ],
+        "int64"
+      ],
+      "flow_scalars": [
+        [
+          5490,
+          3
+        ],
+        "float32"
+      ]
+    },
+    "target": {
+      "src_comp": [
+        [
+          372482
+        ],
+        "int64"
+      ],
+      "dst_comp": [
+        [
+          372482
+        ],
+        "int64"
+      ],
+      "label": [
+        [
+          372482
+        ],
+        "float32"
+      ],
+      "kind": [
+        [
+          372482
+        ],
+        "int8"
+      ],
+      "n_pos": 33862,
+      "n_uniform": 169310,
+      "n_hist": 131720,
+      "n_hist_filled_uniform": 37590,
+      "n_hist_candidates": 131720,
+      "n_dropped": 0,
+      "src_union": [
+        [
+          372482
+        ],
+        "int64"
+      ],
+      "dst_union": [
+        [
+          372482
+        ],
+        "int64"
+      ]
+    },
+    "comp_union": [
+      [
+        13161
+      ],
+      "int64"
+    ],
+    "context_union_idx": "list of 24 int64 tensors (one per context hour)",
+    "sample_tensor_MB": 719.1804332733154
+  },
+  "smoke": {
+    "device": "cpu",
+    "seconds": 2.09,
+    "gpu_peak_MB": null,
+    "sample_tensor_MB_on_device": 734.6432476043701
+  },
+  "performance": {
+    "cold_sample_s": 9.51,
+    "warm_sample_s_mean": 0.533,
+    "random_access_sample_s": 9.51,
+    "workers_0": {
+      "samples": 12,
+      "ram_available_at_start_GB": 4.5,
+      "total_s": 16.6,
+      "first_sample_s": 9.6,
+      "steady_samples_per_s": 1.56,
+      "peak_ram_GB_incl_workers": 2.18
+    },
+    "workers_2": {
+      "samples": 12,
+      "ram_available_at_start_GB": 3.6,
+      "total_s": 35.0,
+      "first_sample_s": 25.9,
+      "steady_samples_per_s": 1.21,
+      "peak_ram_GB_incl_workers": 5.21
+    },
+    "workers_4": {
+      "aborted": "free RAM fell below 0.7 GB after 1 samples (started with 4.2 GB free); peak 6.31 GB"
+    },
+    "gpu": "not available (CPU-only machine); sample tensor size reported instead"
+  },
+  "elapsed_sec": 114.9
+}

@@ -1,0 +1,36 @@
+Clean-data verification  (clean=data/clean, mappings=data/mappings, seed=495)
+
+source   check      result detail
+--------------------------------------------------------------------------------------------------------------
+redteam  rows       PASS   raw=749 clean=749 days=18 mismatched_days=[]
+redteam  nulls      PASS   no nulls in any column
+redteam  id_range   PASS   all IDs in [0, table size), all enum codes valid
+redteam  sorted     PASS   time non-decreasing in every day file
+redteam  roundtrip  PASS   749 sampled rows decoded == raw+rules, mismatches=0
+
+dns      rows       PASS   raw=40,821,591 clean=40,821,591 days=56 mismatched_days=[]
+dns      nulls      PASS   no nulls in any column
+dns      id_range   PASS   all IDs in [0, table size), all enum codes valid
+dns      sorted     PASS   time non-decreasing in every day file
+dns      roundtrip  PASS   10,000 sampled rows decoded == raw+rules, mismatches=0
+
+flows    rows       PASS   raw=129,977,412 clean=129,977,412 days=29 mismatched_days=[]
+flows    nulls      PASS   no nulls in any column
+flows    id_range   PASS   all IDs in [0, table size), all enum codes valid
+flows    sorted     PASS   time non-decreasing in every day file
+flows    roundtrip  PASS   10,000 sampled rows decoded == raw+rules, mismatches=0
+
+proc     rows       PASS   raw=426,045,096 clean=426,045,096 days=58 mismatched_days=[]
+proc     nulls      PASS   no nulls in any column
+proc     id_range   PASS   all IDs in [0, table size), all enum codes valid
+proc     sorted     PASS   time non-decreasing in every day file
+proc     roundtrip  PASS   10,000 sampled rows decoded == raw+rules, mismatches=0
+
+auth     rows       PASS   raw=1,051,430,459 clean=1,051,430,459 days=58 mismatched_days=[]
+auth     nulls      PASS   no nulls in any column
+auth     id_range   PASS   all IDs in [0, table size), all enum codes valid
+auth     sorted     PASS   time non-decreasing in every day file
+auth     roundtrip  PASS   10,000 sampled rows decoded == raw+rules, mismatches=0
+
+Disk: data/clean 9.316 GB vs data/parquet 9.373 GB (ratio 0.99)
+SUMMARY: redteam=PASS  dns=PASS  flows=PASS  proc=PASS  auth=PASS   OVERALL=PASS

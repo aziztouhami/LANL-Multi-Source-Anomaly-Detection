@@ -1,0 +1,12 @@
+Label verification  (data/labels, EVALUATION ONLY)
+
+check          result detail
+------------------------------------------------------------------------------------------------------------------------
+dedup          PASS   raw rows 749 -> 715 distinct events; sum(n_raw_rows) = 749
+edge_location  PASS   701 in-graph events on 500 edge-hours: edge_idx points to the event's (src,dst) and edge n_events >= matched auth events; in_window_graph <=> exact auth match: True
+unmatchable    PASS   14 events / 14 raw rows on 6 pairs never in auth (same pairs as the Step-3 audit), none in the window graph
+hour_arrays    PASS   84 labeled hours: sum(edge_label) == positive edge-hours in graph, positive hosts match, lengths == n_edges / n_hosts
+hour_range     PASS   positive labels only in hours 41-710 (expected within 41-710)
+eval_config    PASS   configs/eval.yaml periods match configs/splits.yaml
+
+OVERALL=PASS

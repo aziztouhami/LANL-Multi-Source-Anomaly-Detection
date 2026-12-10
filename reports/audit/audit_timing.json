@@ -1,0 +1,8 @@
+{
+  "coverage": 1.9,
+  "entities": 131.9,
+  "categorical": 86.5,
+  "window_stats": 92.7,
+  "redteam": 17.6,
+  "split_candidates": 0.1
+}

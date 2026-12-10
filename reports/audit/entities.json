@@ -1,0 +1,456 @@
+{
+  "unique_counts": {
+    "users_full(user@domain)": {
+      "auth_src_user": 80553,
+      "auth_dst_user": 98563,
+      "proc_user": 33577,
+      "redteam_user": 104,
+      "overall": 100162
+    },
+    "user_names(no domain)": {
+      "auth_src_user": 26301,
+      "auth_dst_user": 25980,
+      "proc_user": 22061,
+      "redteam_user": 98,
+      "overall": 26321
+    },
+    "domains": {
+      "auth_src_user": 13201,
+      "auth_dst_user": 13306,
+      "proc_user": 10259,
+      "redteam_user": 10,
+      "overall": 13468
+    },
+    "computers": {
+      "auth": 17666,
+      "proc": 11960,
+      "flows": 12027,
+      "dns": 15296,
+      "redteam": 305,
+      "overall": 17684
+    },
+    "computers_days_0_36": {
+      "auth": 16561,
+      "proc": 11681,
+      "flows": 12027,
+      "dns": 14815,
+      "redteam": 305
+    },
+    "auth_src_comp": 16230,
+    "auth_dst_comp": 15895,
+    "flows_src_comp": 11154,
+    "flows_dst_comp": 8711,
+    "dns_src_comp": 15013,
+    "dns_resolved_comp": 13776,
+    "processes": 62974,
+    "auth_edges(src,dst)": 419744,
+    "auth_edges_days_0_36": 368748
+  },
+  "special_accounts": {
+    "auth_src_user": {
+      "machine_account($)": {
+        "events": 633193503,
+        "unique_entities": 17586,
+        "event_share": 0.6022210005236305
+      },
+      "U<number>": {
+        "events": 341692445,
+        "unique_entities": 30342,
+        "event_share": 0.324978644165377
+      },
+      "NETWORK SERVICE": {
+        "events": 39754826,
+        "unique_entities": 3849,
+        "event_share": 0.03781022858878392
+      },
+      "ANONYMOUS LOGON": {
+        "events": 33534047,
+        "unique_entities": 12449,
+        "event_share": 0.031893737444028146
+      },
+      "LOCAL SERVICE": {
+        "events": 2870066,
+        "unique_entities": 3762,
+        "event_share": 0.002729677436517939
+      },
+      "SYSTEM": {
+        "events": 385572,
+        "unique_entities": 12565,
+        "event_share": 0.00036671184166255923
+      }
+    },
+    "auth_dst_user": {
+      "machine_account($)": {
+        "events": 626202898,
+        "unique_entities": 17516,
+        "event_share": 0.5955723392259078
+      },
+      "U<number>": {
+        "events": 342041338,
+        "unique_entities": 30800,
+        "event_share": 0.3253104711511881
+      },
+      "NETWORK SERVICE": {
+        "events": 39849311,
+        "unique_entities": 12607,
+        "event_share": 0.0379000918785443
+      },
+      "ANONYMOUS LOGON": {
+        "events": 33534045,
+        "unique_entities": 12449,
+        "event_share": 0.03189373554185765
+      },
+      "SYSTEM": {
+        "events": 6843060,
+        "unique_entities": 12643,
+        "event_share": 0.006508333424645443
+      },
+      "LOCAL SERVICE": {
+        "events": 2959806,
+        "unique_entities": 12547,
+        "event_share": 0.0028150278267713756
+      },
+      "other": {
+        "events": 1,
+        "unique_entities": 1,
+        "event_share": 9.510852490911146e-10
+      }
+    },
+    "proc_user": {
+      "machine_account($)": {
+        "events": 353516866,
+        "unique_entities": 12036,
+        "event_share": 0.8297639600104679
+      },
+      "U<number>": {
+        "events": 49641278,
+        "unique_entities": 10723,
+        "event_share": 0.11651648725936749
+      },
+      "LOCAL SERVICE": {
+        "events": 22217749,
+        "unique_entities": 9749,
+        "event_share": 0.05214881994557684
+      },
+      "NETWORK SERVICE": {
+        "events": 669197,
+        "unique_entities": 1063,
+        "event_share": 0.0015707187015714412
+      },
+      "SYSTEM": {
+        "events": 6,
+        "unique_entities": 6,
+        "event_share": 1.408301622605697e-08
+      }
+    },
+    "redteam_user": {
+      "U<number>": {
+        "events": 749,
+        "unique_entities": 104,
+        "event_share": 1.0
+      }
+    }
+  },
+  "users_with_domain_question_mark": {
+    "auth_src_user": {
+      "events": 7787721,
+      "unique": 13154
+    },
+    "auth_dst_user": {
+      "events": 7790081,
+      "unique": 13172
+    },
+    "proc_user": {
+      "events": 0,
+      "unique": 0
+    },
+    "redteam_user": {
+      "events": 0,
+      "unique": 0
+    }
+  },
+  "other_category_users": [
+    {
+      "field": "auth.dst_user",
+      "user_domain": "U5474@@win.alnl.gov",
+      "n": 1
+    }
+  ],
+  "top_domains": [
+    {
+      "domain": "DOM1",
+      "n": 961866172,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "DOM1",
+      "n": 955422384,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "DOM1",
+      "n": 395959855,
+      "field": "proc_user"
+    },
+    {
+      "domain": "C586",
+      "n": 17559221,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C586",
+      "n": 17558049,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "?",
+      "n": 7790081,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "?",
+      "n": 7787721,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C612",
+      "n": 2153460,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C612",
+      "n": 2152291,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C467",
+      "n": 2129868,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C467",
+      "n": 2129257,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C529",
+      "n": 1892497,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C529",
+      "n": 1891211,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C457",
+      "n": 1770712,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C457",
+      "n": 1769554,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C625",
+      "n": 1563017,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C625",
+      "n": 1561428,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C1065",
+      "n": 1388994,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C1065",
+      "n": 1387808,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "DOM3",
+      "n": 1024599,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C528",
+      "n": 1021099,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C528",
+      "n": 1020056,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "DOM3",
+      "n": 1009629,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C2106",
+      "n": 806544,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "C2106",
+      "n": 805810,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C698",
+      "n": 798785,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "DOM9",
+      "n": 769855,
+      "field": "auth_dst_user"
+    },
+    {
+      "domain": "DOM9",
+      "n": 767787,
+      "field": "auth_src_user"
+    },
+    {
+      "domain": "C466",
+      "n": 729858,
+      "field": "proc_user"
+    },
+    {
+      "domain": "C1993",
+      "n": 729389,
+      "field": "proc_user"
+    }
+  ],
+  "computers_in_all4_event_sources": {
+    "all_days": 9482,
+    "days_0_36": 9312
+  },
+  "auth_event_weighted_coverage": {
+    "all_days": {
+      "auth_events": 1051430459,
+      "proc": {
+        "src_in": 0.8846910901598676,
+        "dst_in": 0.9239075001916033,
+        "both_in": 0.8520682945138077,
+        "either_in": 0.9565302958376632
+      },
+      "flows": {
+        "src_in": 0.800312322890391,
+        "dst_in": 0.8264034045831271,
+        "both_in": 0.7481742946159029,
+        "either_in": 0.8785414328576152
+      },
+      "dns": {
+        "src_in": 0.9235197275181848,
+        "dst_in": 0.884110970005673,
+        "both_in": 0.8562347060558192,
+        "either_in": 0.9513959914680387
+      },
+      "proc&flows&dns": {
+        "src_in": 0.737849035434877,
+        "dst_in": 0.7962435935099726,
+        "both_in": 0.6978890850260216,
+        "either_in": 0.836203543918828
+      }
+    },
+    "days_0_36": {
+      "auth_events": 631069209,
+      "proc": {
+        "src_in": 0.8856672707668106,
+        "dst_in": 0.9265473749330083,
+        "both_in": 0.8523701985910075,
+        "either_in": 0.9598444471088114
+      },
+      "flows": {
+        "src_in": 0.8103854263629585,
+        "dst_in": 0.8333207839966091,
+        "both_in": 0.7546006558529462,
+        "either_in": 0.8891055545066214
+      },
+      "dns": {
+        "src_in": 0.921029392197774,
+        "dst_in": 0.8790049048328707,
+        "both_in": 0.8499388820600816,
+        "either_in": 0.950095414970563
+      },
+      "proc&flows&dns": {
+        "src_in": 0.7463581684588259,
+        "dst_in": 0.8065039820378878,
+        "both_in": 0.7054001790158645,
+        "either_in": 0.8474619714808491
+      }
+    }
+  },
+  "heavy_tail": {
+    "events_per_computer": {
+      "auth": {
+        "unique": 17666,
+        "events": 1507361921,
+        "max": 121379308,
+        "median": 23965.5,
+        "top1pct_share": 0.6518289458633605,
+        "top10_share": 0.4421966361985603
+      },
+      "proc": {
+        "unique": 11960,
+        "events": 426045096,
+        "max": 11599670,
+        "median": 22300.0,
+        "top1pct_share": 0.2961940230852933,
+        "top10_share": 0.10522152565746233
+      },
+      "flows": {
+        "unique": 12027,
+        "events": 259954824,
+        "max": 17441599,
+        "median": 5243.0,
+        "top1pct_share": 0.5470028515416202,
+        "top10_share": 0.3170036036723058
+      },
+      "dns": {
+        "unique": 15296,
+        "events": 81643182,
+        "max": 5377148,
+        "median": 2271.0,
+        "top1pct_share": 0.5688204190767577,
+        "top10_share": 0.3811503941627361
+      }
+    },
+    "events_per_user_auth_src": {
+      "unique": 80553,
+      "events": 1051430459,
+      "max": 17558000,
+      "median": 50.0,
+      "top1pct_share": 0.34893895250945933,
+      "top10_share": 0.08668897711665019
+    },
+    "events_per_user_proc": {
+      "unique": 33577,
+      "events": 426045096,
+      "max": 11599040,
+      "median": 1144.0,
+      "top1pct_share": 0.3388062891821198,
+      "top10_share": 0.10496389330579221
+    },
+    "events_per_process": {
+      "unique": 62974,
+      "events": 426045096,
+      "max": 88999801,
+      "median": 2.0,
+      "top1pct_share": 0.9931062837535864,
+      "top10_share": 0.5869976027138686
+    }
+  },
+  "notes": [
+    "auth events per computer = src + dst - self-loop (each event counted once per computer)",
+    "flows/dns events per computer count a host once per role (src and dst/resolved)",
+    "user = part before the last '@', domain = part after it"
+  ]
+}

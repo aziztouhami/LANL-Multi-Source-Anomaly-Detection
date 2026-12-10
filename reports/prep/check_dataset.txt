@@ -1,0 +1,56 @@
+Dataset / loading-layer checks (src/data/dataset.py)
+
+check                    result detail
+------------------------------------------------------------------------------------------------------------------------
+causality                PASS   1344 samples over all splits: every context hour < t; mutating hour-30 edge_attr/node_x/proc/dns/flows leaves inputs identical=True and targets identical=True; the target loader reads only edge_index + host_comp_ids of hour t
+reindexing               PASS   10 hours [14, 17, 86, 406, 519, 540, 568, 660, 684, 744]: edges/proc/dns/flows map back to the raw comp_ids after dropping 245 of 103,994 host-hours (0.24%) without any source; edge counts unchanged
+normalisation            PASS   train hours 0-191, before clipping, constant columns dropped: max|mean| / max|std-1| = node_x 8.4e-08/5.0e-08, edge_attr 9.7e-08/5.9e-08, proc_scalars 7.7e-08/7.8e-08, dns_scalars 1.1e-07/4.7e-08, flow_x 2.6e-08/6.7e-08, flow_scalars 8.6e-08/3.5e-08 | share of values clipped at ±10: node_x 0.1375%, edge_attr 0.0531%, proc_scalars 0.0234%, dns_scalars 0.0733%, flow_x 0.1471%, flow_scalars 0.0000%
+negative_sampler         PASS   checked on 9 train/val hours: no self-loops, no collision with hour-t edges, deterministic per (seed, epoch, t), different across epochs, historical negatives have first_hour < t and are absent at t | historical slots filled with uniform: train 35.1% (first target 43.4%), val 24.6%
+score_order              PASS   10 hours [192, 220, 227, 251, 310, 315, 486, 556, 680, 800]: score-mode edges have the same number and order as the npz edge_index (aligns with the per-hour evaluation arrays of step 7)
+shapes_finite            PASS   one sample per split (W=24): shapes consistent with the spec, all float tensors finite
+smoke_forward_backward   PASS   untrained dummy module on cpu: forward + backward on one train sample (361,977 target pairs) without errors (plumbing only; no results)
+performance              PASS   cold 9.51 s, warm 0.533 s/sample; workers=0: 1.56 samples/s steady, first 9.6 s, peak RAM 2.18 GB; workers=2: 1.21 samples/s steady, first 25.9 s, peak RAM 5.21 GB; workers=4: free RAM fell below 0.7 GB after 1 samples (started with 4.2 GB free); peak 6.31 GB
+
+Per split (target hours):
+  train    samples=168  hours [24,192)  mean positives/edges=42,839  mean negatives=428,392  hist slots filled uniform=35.1%
+  val      samples=48   hours [192,240)  mean positives/edges=48,174  mean negatives=481,736  hist slots filled uniform=24.6%
+  test_T1  samples=120  hours [240,360)  mean positives/edges=44,925
+  test_T2  samples=360  hours [360,720)  mean positives/edges=44,414
+  test     samples=480  hours [240,720)  mean positives/edges=44,542
+  quiet    samples=168  hours [720,888)  mean positives/edges=46,553
+
+One train sample: t=108, context_len=24, tensors 719 MB
+  context[-1].host_comp_ids     [9260]           int64
+  context[-1].node_x            [9260, 26]       float32
+  context[-1].host_masks        [9260, 4]        bool
+  context[-1].source_available  [4]              bool
+  context[-1].time_idx          [3]              int64
+  context[-1].edge_index        [2, 33633]       int64
+  context[-1].edge_attr         [33633, 28]      float32
+  context[-1].proc_tokens       [4851, 129]      int32
+  context[-1].proc_start_end    [4851, 129]      int32
+  context[-1].proc_user_cat     [4851, 129]      int32
+  context[-1].proc_pad_mask     [4851, 129]      bool
+  context[-1].proc_host_idx     [4851]           int64
+  context[-1].proc_scalars      [4851, 5]        float32
+  context[-1].dns_tokens        [450, 33]        int32
+  context[-1].dns_pad_mask      [450, 33]        bool
+  context[-1].dns_host_idx      [450]            int64
+  context[-1].dns_scalars       [450, 3]         float32
+  context[-1].flow_x            [5490, 60, 27]   float16
+  context[-1].flow_host_idx     [5490]           int64
+  context[-1].flow_scalars      [5490, 3]        float32
+  target.src_comp                 [372482]         int64
+  target.dst_comp                 [372482]         int64
+  target.label                    [372482]         float32
+  target.kind                     [372482]         int8
+  target.n_pos                    33862            
+  target.n_uniform                169310           
+  target.n_hist                   131720           
+  target.n_hist_filled_uniform    37590            
+  target.n_hist_candidates        131720           
+  target.n_dropped                0                
+  target.src_union                [372482]         int64
+  target.dst_union                [372482]         int64
+
+OVERALL=PASS   (elapsed 115s)

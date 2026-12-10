@@ -1,0 +1,178 @@
+{
+  "sources": {
+    "redteam": {
+      "rows_raw": 749,
+      "rows_clean": 749,
+      "schema": {
+        "time": "Int32",
+        "hour": "Int32",
+        "day": "Int16",
+        "userdom": "Int32",
+        "user_cat": "Int8",
+        "src_comp": "Int32",
+        "dst_comp": "Int32"
+      },
+      "exact_duplicate_rows": 34,
+      "exact_duplicate_share": 0.04539385847797063,
+      "rule_change_counts": {
+        "user.domain_question_mark->UNKNOWN_DOMAIN": 0,
+        "user.domain_empty->UNKNOWN_DOMAIN": 0,
+        "user.no_at_sign->UNKNOWN_DOMAIN": 0,
+        "user.leading_at_stripped": 0,
+        "user.null->NULL": 0,
+        "user.category_OTHER": 0
+      },
+      "encode_elapsed_sec": 0.5,
+      "size_clean_gb": 0.0,
+      "size_raw_parquet_gb": 0.0,
+      "roundtrip_rows_checked": 749
+    },
+    "dns": {
+      "rows_raw": 40821591,
+      "rows_clean": 40821591,
+      "schema": {
+        "time": "Int32",
+        "hour": "Int32",
+        "day": "Int16",
+        "src_comp": "Int32",
+        "resolved_comp": "Int32"
+      },
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_share": 0.0,
+      "rule_change_counts": {},
+      "encode_elapsed_sec": 7.0,
+      "size_clean_gb": 0.1272,
+      "size_raw_parquet_gb": 0.1153,
+      "roundtrip_rows_checked": 10000
+    },
+    "flows": {
+      "rows_raw": 129977412,
+      "rows_clean": 129977412,
+      "schema": {
+        "time": "Int32",
+        "hour": "Int32",
+        "day": "Int16",
+        "duration": "Int32",
+        "src_comp": "Int32",
+        "src_port_id": "Int32",
+        "dst_comp": "Int32",
+        "dst_port_id": "Int32",
+        "protocol": "Int8",
+        "packets": "Int64",
+        "bytes": "Int64"
+      },
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_share": 0.0,
+      "rule_change_counts": {
+        "protocol.null->NULL": 0,
+        "src_port.anonymised(flag)": 92362157,
+        "src_port.null->NULL": 0,
+        "dst_port.anonymised(flag)": 83621937,
+        "dst_port.null->NULL": 0
+      },
+      "encode_elapsed_sec": 50.0,
+      "size_clean_gb": 0.8479,
+      "size_raw_parquet_gb": 0.9112,
+      "roundtrip_rows_checked": 10000
+    },
+    "proc": {
+      "rows_raw": 426045096,
+      "rows_clean": 426045096,
+      "schema": {
+        "time": "Int32",
+        "hour": "Int32",
+        "day": "Int16",
+        "comp": "Int32",
+        "userdom": "Int32",
+        "user_cat": "Int8",
+        "proc_id": "Int32",
+        "start_end": "Int8"
+      },
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_share": 0.0,
+      "rule_change_counts": {
+        "user.domain_question_mark->UNKNOWN_DOMAIN": 0,
+        "user.domain_empty->UNKNOWN_DOMAIN": 0,
+        "user.no_at_sign->UNKNOWN_DOMAIN": 0,
+        "user.leading_at_stripped": 0,
+        "user.null->NULL": 0,
+        "user.category_OTHER": 0,
+        "start_end.null->NULL": 0,
+        "proc_name.null->NULL": 0
+      },
+      "encode_elapsed_sec": 214.3,
+      "size_clean_gb": 1.5173,
+      "size_raw_parquet_gb": 1.5962,
+      "roundtrip_rows_checked": 10000
+    },
+    "auth": {
+      "rows_raw": 1051430459,
+      "rows_clean": 1051430459,
+      "schema": {
+        "time": "Int32",
+        "hour": "Int32",
+        "day": "Int16",
+        "src_comp": "Int32",
+        "dst_comp": "Int32",
+        "src_userdom": "Int32",
+        "dst_userdom": "Int32",
+        "src_user_cat": "Int8",
+        "dst_user_cat": "Int8",
+        "auth_type": "Int8",
+        "logon_type": "Int8",
+        "auth_orient": "Int8",
+        "outcome": "Int8",
+        "is_self_loop": "Boolean"
+      },
+      "exact_duplicate_rows": 1824,
+      "exact_duplicate_share": 1.734779494342193e-06,
+      "rule_change_counts": {
+        "src_user.domain_question_mark->UNKNOWN_DOMAIN": 7787721,
+        "src_user.domain_empty->UNKNOWN_DOMAIN": 1,
+        "src_user.no_at_sign->UNKNOWN_DOMAIN": 0,
+        "src_user.leading_at_stripped": 0,
+        "src_user.null->NULL": 0,
+        "src_user.category_OTHER": 0,
+        "dst_user.domain_question_mark->UNKNOWN_DOMAIN": 7790081,
+        "dst_user.domain_empty->UNKNOWN_DOMAIN": 2,
+        "dst_user.no_at_sign->UNKNOWN_DOMAIN": 0,
+        "dst_user.leading_at_stripped": 1,
+        "dst_user.null->NULL": 0,
+        "dst_user.category_OTHER": 0,
+        "auth_type.truncated->MS_PACKAGE": 111655,
+        "auth_type.null->NULL": 583350819,
+        "is_self_loop.flagged_true": 595498997,
+        "logon_type.null->NULL": 147250039,
+        "auth_orient.null->NULL": 0,
+        "outcome.null->NULL": 0
+      },
+      "encode_elapsed_sec": 964.6,
+      "size_clean_gb": 6.8235,
+      "size_raw_parquet_gb": 6.7501,
+      "roundtrip_rows_checked": 10000
+    }
+  },
+  "disk_gb": {
+    "clean": 9.316,
+    "parquet": 9.3728
+  },
+  "mapping_sizes": {
+    "computers": 17684,
+    "users": 26320,
+    "domains": 13467,
+    "userdoms": 100162,
+    "processes": 62974,
+    "ports": 75282
+  },
+  "enum_sizes": {
+    "auth_type": 12,
+    "logon_type": 10,
+    "auth_orient": 8,
+    "outcome": 3,
+    "start_end": 3,
+    "protocol": 5,
+    "user_category": 8
+  },
+  "verify_elapsed_sec": 120.2,
+  "overall": "PASS"
+}

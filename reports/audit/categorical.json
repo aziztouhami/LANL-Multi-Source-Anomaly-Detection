@@ -1,0 +1,826 @@
+{
+  "auth": {
+    "events": 1051430459,
+    "value_counts": {
+      "auth_type": [
+        {
+          "value": "<null>",
+          "n": 583350819,
+          "share": 0.5548163589961207
+        },
+        {
+          "value": "Kerberos",
+          "n": 362830725,
+          "share": 0.34508295046453474
+        },
+        {
+          "value": "Negotiate",
+          "n": 55047638,
+          "share": 0.052354996499107506
+        },
+        {
+          "value": "NTLM",
+          "n": 49341300,
+          "share": 0.04692778260097941
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_0",
+          "n": 746676,
+          "share": 0.0007101525294503571
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAG",
+          "n": 22483,
+          "share": 2.138324965531553e-05
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAGE_V1_",
+          "n": 20747,
+          "share": 1.9732165662893356e-05
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAGE",
+          "n": 17198,
+          "share": 1.635676411386899e-05
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAGE_V1",
+          "n": 12900,
+          "share": 1.2268999713275379e-05
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACK",
+          "n": 10182,
+          "share": 9.683950006245729e-06
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKA",
+          "n": 9508,
+          "share": 9.042918548358317e-06
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAGE_",
+          "n": 9047,
+          "share": 8.604468248527315e-06
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PACKAGE_V",
+          "n": 4607,
+          "share": 4.381649742562765e-06
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PA",
+          "n": 2250,
+          "share": 2.1399418104550078e-06
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_PAC",
+          "n": 1545,
+          "share": 1.4694267098457722e-06
+        },
+        {
+          "value": "NETWARE_AUTHENTICATION_PACKAGE_V1_0",
+          "n": 911,
+          "share": 8.664386619220055e-07
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_P",
+          "n": 658,
+          "share": 6.258140939019534e-07
+        },
+        {
+          "value": "Wave",
+          "n": 525,
+          "share": 4.993197557728352e-07
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATI",
+          "n": 202,
+          "share": 1.9211922031640517e-07
+        },
+        {
+          "value": "Setuid",
+          "n": 167,
+          "share": 1.5883123659821616e-07
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICA",
+          "n": 163,
+          "share": 1.5502689560185168e-07
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICAT",
+          "n": 127,
+          "share": 1.2078782663457155e-07
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION",
+          "n": 29,
+          "share": 2.7581472223642323e-08
+        },
+        {
+          "value": "ACRONIS_RELOGON_AUTHENTICATION_PACKAGE",
+          "n": 27,
+          "share": 2.5679301725460096e-08
+        },
+        {
+          "value": "CygwinLsa",
+          "n": 14,
+          "share": 1.3315193487275606e-08
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATION_",
+          "n": 5,
+          "share": 4.7554262454555736e-09
+        },
+        {
+          "value": "MICROSOFT_AUTHENTICATIO",
+          "n": 4,
+          "share": 3.8043409963644585e-09
+        },
+        {
+          "value": "N",
+          "n": 1,
+          "share": 9.510852490911146e-10
+        },
+        {
+          "value": "TivoliAP",
+          "n": 1,
+          "share": 9.510852490911146e-10
+        }
+      ],
+      "logon_type": [
+        {
+          "value": "Network",
+          "n": 845706092,
+          "share": 0.8043385891676931
+        },
+        {
+          "value": "<null>",
+          "n": 147250039,
+          "share": 0.14004734002099134
+        },
+        {
+          "value": "Service",
+          "n": 48894653,
+          "share": 0.04650298322772862
+        },
+        {
+          "value": "Unlock",
+          "n": 3969891,
+          "share": 0.003775704770599574
+        },
+        {
+          "value": "Interactive",
+          "n": 2052831,
+          "share": 0.0019524172829769619
+        },
+        {
+          "value": "Batch",
+          "n": 1789374,
+          "share": 0.0017018472165071642
+        },
+        {
+          "value": "NewCredentials",
+          "n": 1113888,
+          "share": 0.0010594024459396035
+        },
+        {
+          "value": "NetworkCleartext",
+          "n": 391055,
+          "share": 0.0003719266420833258
+        },
+        {
+          "value": "RemoteInteractive",
+          "n": 153611,
+          "share": 0.00014609715619813522
+        },
+        {
+          "value": "CachedInteractive",
+          "n": 109025,
+          "share": 0.00010369206928215877
+        }
+      ],
+      "auth_orient": [
+        {
+          "value": "LogOn",
+          "n": 468170253,
+          "share": 0.44526982169155516
+        },
+        {
+          "value": "LogOff",
+          "n": 436100783,
+          "share": 0.41476902182838515
+        },
+        {
+          "value": "TGS",
+          "n": 99003278,
+          "share": 0.09416055731746686
+        },
+        {
+          "value": "TGT",
+          "n": 38390589,
+          "share": 0.0365127229018196
+        },
+        {
+          "value": "AuthMap",
+          "n": 9571401,
+          "share": 0.009103218304235943
+        },
+        {
+          "value": "ScreenLock",
+          "n": 99556,
+          "share": 9.468624305851501e-05
+        },
+        {
+          "value": "ScreenUnlock",
+          "n": 94599,
+          "share": 8.997171347877035e-05
+        }
+      ],
+      "outcome": [
+        {
+          "value": "Success",
+          "n": 1038590151,
+          "share": 0.9877877724674133
+        },
+        {
+          "value": "Fail",
+          "n": 12840308,
+          "share": 0.012212227532586632
+        }
+      ]
+    },
+    "n_distinct": {
+      "auth_type": 29,
+      "logon_type": 10,
+      "auth_orient": 7,
+      "outcome": 2
+    },
+    "crosstab_auth_type_null_vs_auth_orient": [
+      {
+        "auth_type_null": false,
+        "auth_orient": "LogOn",
+        "n": 468079640,
+        "share_of_all": 0.44518364100387925
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "AuthMap",
+        "n": 9571401,
+        "share_of_all": 0.009103218304235943
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "LogOff",
+        "n": 436100783,
+        "share_of_all": 0.41476902182838515
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "LogOn",
+        "n": 90613,
+        "share_of_all": 8.618068767589318e-05
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "ScreenLock",
+        "n": 99556,
+        "share_of_all": 9.468624305851501e-05
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "ScreenUnlock",
+        "n": 94599,
+        "share_of_all": 8.997171347877035e-05
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "TGS",
+        "n": 99003278,
+        "share_of_all": 0.09416055731746686
+      },
+      {
+        "auth_type_null": true,
+        "auth_orient": "TGT",
+        "n": 38390589,
+        "share_of_all": 0.0365127229018196
+      }
+    ],
+    "crosstab_logon_type_null_vs_auth_orient": [
+      {
+        "logon_type_null": false,
+        "auth_orient": "LogOff",
+        "n": 436100783,
+        "share_of_all": 0.41476902182838515
+      },
+      {
+        "logon_type_null": false,
+        "auth_orient": "LogOn",
+        "n": 468079637,
+        "share_of_all": 0.4451836381506235
+      },
+      {
+        "logon_type_null": true,
+        "auth_orient": "AuthMap",
+        "n": 9571401,
+        "share_of_all": 0.009103218304235943
+      },
+      {
+        "logon_type_null": true,
+        "auth_orient": "LogOn",
+        "n": 90616,
+        "share_of_all": 8.618354093164045e-05
+      },
+      {
+        "logon_type_null": true,
+        "auth_orient": "ScreenLock",
+        "n": 99556,
+        "share_of_all": 9.468624305851501e-05
+      },
+      {
+        "logon_type_null": true,
+        "auth_orient": "ScreenUnlock",
+        "n": 94599,
+        "share_of_all": 8.997171347877035e-05
+      },
+      {
+        "logon_type_null": true,
+        "auth_orient": "TGS",
+        "n": 99003278,
+        "share_of_all": 0.09416055731746686
+      },
+      {
+        "logon_type_null": true,
+        "auth_orient": "TGT",
+        "n": 38390589,
+        "share_of_all": 0.0365127229018196
+      }
+    ],
+    "crosstab_auth_type_null_vs_logon_type_null": [
+      {
+        "auth_type_null": false,
+        "logon_type_null": false,
+        "n": 468079637,
+        "share_of_all": 0.4451836381506235
+      },
+      {
+        "auth_type_null": false,
+        "logon_type_null": true,
+        "n": 3,
+        "share_of_all": 2.853255747273344e-09
+      },
+      {
+        "auth_type_null": true,
+        "logon_type_null": false,
+        "n": 436100783,
+        "share_of_all": 0.41476902182838515
+      },
+      {
+        "auth_type_null": true,
+        "logon_type_null": true,
+        "n": 147250036,
+        "share_of_all": 0.1400473371677356
+      }
+    ],
+    "failure_rate_overall": 0.012212227532586632,
+    "failure_rate_per_day": {
+      "min": 0.004224563736963059,
+      "median": 0.007238976650471388,
+      "max": 0.034665417023047325,
+      "argmax_day": 46
+    },
+    "self_loop_share": 0.5663703118952539
+  },
+  "proc": {
+    "events": 426045096,
+    "start_end": [
+      {
+        "value": "Start",
+        "n": 335842571,
+        "share": 0.7882793961322817
+      },
+      {
+        "value": "End",
+        "n": 90202525,
+        "share": 0.21172060386771827
+      }
+    ],
+    "n_distinct_proc_names": 62974,
+    "topk_coverage": {
+      "top_100": 0.9204915105982114,
+      "top_500": 0.9906464502527685,
+      "top_1000": 0.9961424130557297,
+      "top_5000": 0.9994248449229891
+    },
+    "k_for_coverage": {
+      "90%": 81,
+      "95%": 149,
+      "99%": 476,
+      "99.9%": 3123
+    },
+    "proc_names_seen_once": 25101
+  },
+  "flows": {
+    "events": 129977412,
+    "protocol": [
+      {
+        "value": "6",
+        "n": 116550579,
+        "share": 0.8966987202360976
+      },
+      {
+        "value": "17",
+        "n": 10104702,
+        "share": 0.07774198489195953
+      },
+      {
+        "value": "1",
+        "n": 3321625,
+        "share": 0.025555401887829555
+      },
+      {
+        "value": "41",
+        "n": 506,
+        "share": 3.892984113270389e-06
+      }
+    ],
+    "src_port": {
+      "distinct": 57438,
+      "distinct_N_ports": 57115,
+      "distinct_numeric_ports": 323,
+      "event_share_N": 0.710601600530406,
+      "event_share_numeric": 0.289398399469594
+    },
+    "dst_port": {
+      "distinct": 75147,
+      "distinct_N_ports": 74822,
+      "distinct_numeric_ports": 325,
+      "event_share_N": 0.6433574550630382,
+      "event_share_numeric": 0.3566425449369618
+    },
+    "top_numeric_dst_ports": [
+      {
+        "port": "445",
+        "n": 25912435,
+        "share_of_flows": 0.19936106282836283
+      },
+      {
+        "port": "80",
+        "n": 4811435,
+        "share_of_flows": 0.03701747038939351
+      },
+      {
+        "port": "389",
+        "n": 3951978,
+        "share_of_flows": 0.030405113774691867
+      },
+      {
+        "port": "137",
+        "n": 2562961,
+        "share_of_flows": 0.019718510782473497
+      },
+      {
+        "port": "139",
+        "n": 2123849,
+        "share_of_flows": 0.01634013916202609
+      },
+      {
+        "port": "88",
+        "n": 2019214,
+        "share_of_flows": 0.015535114670539831
+      },
+      {
+        "port": "135",
+        "n": 1002218,
+        "share_of_flows": 0.007710708996113878
+      },
+      {
+        "port": "443",
+        "n": 898289,
+        "share_of_flows": 0.006911116217639415
+      },
+      {
+        "port": "22",
+        "n": 652179,
+        "share_of_flows": 0.0050176333715584364
+      },
+      {
+        "port": "138",
+        "n": 368393,
+        "share_of_flows": 0.002834284775573159
+      },
+      {
+        "port": "123",
+        "n": 361530,
+        "share_of_flows": 0.0027814832934202442
+      },
+      {
+        "port": "2049",
+        "n": 360818,
+        "share_of_flows": 0.0027760054185414925
+      },
+      {
+        "port": "111",
+        "n": 237231,
+        "share_of_flows": 0.0018251709766309242
+      },
+      {
+        "port": "161",
+        "n": 181290,
+        "share_of_flows": 0.0013947808100687525
+      },
+      {
+        "port": "1433",
+        "n": 126420,
+        "share_of_flows": 0.0009726305367581869
+      },
+      {
+        "port": "1241",
+        "n": 58628,
+        "share_of_flows": 0.0004510629893138663
+      },
+      {
+        "port": "3306",
+        "n": 36303,
+        "share_of_flows": 0.0002793023760159188
+      },
+      {
+        "port": "7002",
+        "n": 16232,
+        "share_of_flows": 0.00012488323740435762
+      },
+      {
+        "port": "6002",
+        "n": 16151,
+        "share_of_flows": 0.00012426005220045463
+      },
+      {
+        "port": "1094",
+        "n": 16016,
+        "share_of_flows": 0.0001232214101939497
+      },
+      {
+        "port": "8080",
+        "n": 15717,
+        "share_of_flows": 0.00012092101049065356
+      },
+      {
+        "port": "53",
+        "n": 13357,
+        "share_of_flows": 0.00010276400948804858
+      },
+      {
+        "port": "427",
+        "n": 12614,
+        "share_of_flows": 9.704763163002506e-05
+      },
+      {
+        "port": "1214",
+        "n": 10826,
+        "share_of_flows": 8.329139527720401e-05
+      },
+      {
+        "port": "1178",
+        "n": 9219,
+        "share_of_flows": 7.092770857754884e-05
+      },
+      {
+        "port": "1109",
+        "n": 8024,
+        "share_of_flows": 6.173380340885691e-05
+      },
+      {
+        "port": "706",
+        "n": 7890,
+        "share_of_flows": 6.07028550468446e-05
+      },
+      {
+        "port": "1525",
+        "n": 7826,
+        "share_of_flows": 6.021046179931633e-05
+      },
+      {
+        "port": "2989",
+        "n": 7362,
+        "share_of_flows": 5.664061075473637e-05
+      },
+      {
+        "port": "749",
+        "n": 7099,
+        "share_of_flows": 5.461718225317488e-05
+      },
+      {
+        "port": "8081",
+        "n": 7088,
+        "share_of_flows": 5.453255216375596e-05
+      },
+      {
+        "port": "1127",
+        "n": 6829,
+        "share_of_flows": 5.2539898240164994e-05
+      },
+      {
+        "port": "2135",
+        "n": 6499,
+        "share_of_flows": 5.000099555759735e-05
+      },
+      {
+        "port": "1352",
+        "n": 6016,
+        "share_of_flows": 4.628496526765743e-05
+      },
+      {
+        "port": "1434",
+        "n": 5825,
+        "share_of_flows": 4.481547916956525e-05
+      },
+      {
+        "port": "1080",
+        "n": 5700,
+        "share_of_flows": 4.385377360798659e-05
+      },
+      {
+        "port": "1099",
+        "n": 5464,
+        "share_of_flows": 4.2038073507726097e-05
+      },
+      {
+        "port": "2432",
+        "n": 5421,
+        "share_of_flows": 4.170724679454304e-05
+      },
+      {
+        "port": "2000",
+        "n": 5388,
+        "share_of_flows": 4.1453356526286275e-05
+      },
+      {
+        "port": "1701",
+        "n": 5387,
+        "share_of_flows": 4.1445662881793646e-05
+      },
+      {
+        "port": "1093",
+        "n": 5330,
+        "share_of_flows": 4.100712514571378e-05
+      },
+      {
+        "port": "1812",
+        "n": 5161,
+        "share_of_flows": 3.970689922645944e-05
+      },
+      {
+        "port": "1194",
+        "n": 5107,
+        "share_of_flows": 3.9291442423857465e-05
+      },
+      {
+        "port": "1300",
+        "n": 5012,
+        "share_of_flows": 3.8560546197057686e-05
+      },
+      {
+        "port": "60179",
+        "n": 4999,
+        "share_of_flows": 3.846052881865351e-05
+      },
+      {
+        "port": "5222",
+        "n": 4973,
+        "share_of_flows": 3.826049406184514e-05
+      },
+      {
+        "port": "2010",
+        "n": 4969,
+        "share_of_flows": 3.822971948387463e-05
+      },
+      {
+        "port": "1813",
+        "n": 4947,
+        "share_of_flows": 3.8060459305036785e-05
+      },
+      {
+        "port": "1524",
+        "n": 4795,
+        "share_of_flows": 3.689102534215714e-05
+      },
+      {
+        "port": "2119",
+        "n": 4612,
+        "share_of_flows": 3.5483088400005996e-05
+      }
+    ],
+    "numeric": {
+      "duration": {
+        "n": 129977412,
+        "min": 0,
+        "max": 76,
+        "mean": 9.915655398647267,
+        "share_zero": 0.6479360659989137,
+        "n_negative": 0,
+        "n_distinct": 77,
+        "q1": 0.0,
+        "q5": 0.0,
+        "q25": 0.0,
+        "q50": 0.0,
+        "q75": 10.0,
+        "q95": 60.0,
+        "q99": 66.0,
+        "q99.9": 72.0
+      },
+      "packets": {
+        "n": 129977412,
+        "min": 1,
+        "max": 2471188,
+        "mean": 259.52605002629224,
+        "share_zero": 0.0,
+        "n_negative": 0,
+        "n_distinct": 104496,
+        "q1": 1.0,
+        "q5": 1.0,
+        "q25": 1.0,
+        "q50": 4.0,
+        "q75": 8.0,
+        "q95": 67.0,
+        "q99": 1602.0,
+        "q99.9": 48220.0
+      },
+      "bytes": {
+        "n": 129977412,
+        "min": 46,
+        "max": 2681847376,
+        "mean": 219766.4617972775,
+        "share_zero": 0.0,
+        "n_negative": 0,
+        "n_distinct": 1164343,
+        "q1": 46.0,
+        "q5": 46.0,
+        "q25": 52.0,
+        "q50": 376.0,
+        "q75": 2016.0,
+        "q95": 28923.0,
+        "q99": 527400.0,
+        "q99.9": 60192712.0
+      }
+    }
+  },
+  "dns": {
+    "events": 40821591,
+    "n_distinct_resolved": 13776,
+    "n_distinct_src": 15013,
+    "topk_coverage_resolved": {
+      "top_100": 0.9528271693281136,
+      "top_1000": 0.9877565771505574,
+      "top_5000": 0.9956302291108644
+    },
+    "k_for_coverage": {
+      "90%": 29,
+      "95%": 91,
+      "99%": 1287,
+      "99.9%": 10986
+    },
+    "top10_resolved": [
+      {
+        "resolved_comp": "C1707",
+        "n": 5374369
+      },
+      {
+        "resolved_comp": "C1685",
+        "n": 5224450
+      },
+      {
+        "resolved_comp": "C5030",
+        "n": 4658033
+      },
+      {
+        "resolved_comp": "C586",
+        "n": 4489267
+      },
+      {
+        "resolved_comp": "C754",
+        "n": 2417026
+      },
+      {
+        "resolved_comp": "C1025",
+        "n": 2333557
+      },
+      {
+        "resolved_comp": "C706",
+        "n": 2098668
+      },
+      {
+        "resolved_comp": "C1065",
+        "n": 873480
+      },
+      {
+        "resolved_comp": "C2189",
+        "n": 843456
+      },
+      {
+        "resolved_comp": "C457",
+        "n": 820717
+      }
+    ]
+  }
+}

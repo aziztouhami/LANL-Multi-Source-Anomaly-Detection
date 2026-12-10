@@ -1,0 +1,79 @@
+{
+  "debug_days": 0,
+  "sizes": {
+    "computers": 17684,
+    "users": 26320,
+    "domains": 13467,
+    "userdoms": 100162,
+    "processes": 62974,
+    "ports": 75282
+  },
+  "enum_sizes": {
+    "auth_type": 12,
+    "logon_type": 10,
+    "auth_orient": 8,
+    "outcome": 3,
+    "start_end": 3,
+    "protocol": 5,
+    "user_category": 8
+  },
+  "user_category_counts": {
+    "ANONYMOUS": 1,
+    "LOCAL_SERVICE": 1,
+    "MACHINE": 13895,
+    "NETWORK_SERVICE": 1,
+    "SYSTEM": 1,
+    "USER": 12421
+  },
+  "userdom_category_counts": {
+    "ANONYMOUS": 12449,
+    "LOCAL_SERVICE": 12674,
+    "MACHINE": 17617,
+    "NETWORK_SERVICE": 12636,
+    "SYSTEM": 12643,
+    "USER": 32143
+  },
+  "ports": {
+    "anonymised": 74957,
+    "numeric": 325
+  },
+  "computers_reconciliation": {
+    "expected_from_audit": 17684,
+    "found": 17684,
+    "difference": 0,
+    "explanation": "matches the Step-3 audit (union of all computer columns of all 5 sources)",
+    "seen_in": {
+      "auth": 17666,
+      "proc": 11960,
+      "flows": 12027,
+      "dns": 15296,
+      "redteam": 305
+    },
+    "only_in_one_source": {
+      "auth": 1926,
+      "proc": 0,
+      "flows": 0,
+      "dns": 3,
+      "redteam": 0
+    }
+  },
+  "hashes": {
+    "computers": "d63ca1c6e50045cf5e5ce8caa753936e9187e9ca7938ae82397abcc8507cf65e",
+    "users": "fe16ffdd1f617221cb7138f50059da40e73e11bfbc7a1cd84e2a69a395252c46",
+    "domains": "932ba6902523e18efd5c92f4cdadc198c2757b7dfd37730959828ba9ba3954cc",
+    "userdoms": "feda7a432d2bbe493a1a835cfdbd5de1b261c6bcba3bed507ec43ac3ae9a364e",
+    "processes": "a16dad15b9ad0a44db3873a29617e6addd4f7aaa9cd059692071a932df74ab0b",
+    "ports": "ac578fe465002eec6b25958743a377a8fad4800cadb2a61e03d33ec79383957d",
+    "enums": "7c504a904c1b19afe72458b49357069d53e1706679394d50a5260319e4711deb"
+  },
+  "deterministic_vs_previous_run": {
+    "computers": true,
+    "users": true,
+    "domains": true,
+    "userdoms": true,
+    "processes": true,
+    "ports": true,
+    "enums": true
+  },
+  "elapsed_sec": 95.4
+}

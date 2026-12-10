@@ -1,0 +1,204 @@
+{
+  "split_hash": "67cc2c080d1e505893ea5d9e144b56e657fdac4a2477aa69ef3558044922c66c",
+  "created_utc": "2026-11-17T19:30:43+00:00",
+  "purpose": "EVALUATION ONLY. Positive = known red-team activity; everything else is UNLABELED (not benign).",
+  "raw_rows": 749,
+  "distinct_events": 715,
+  "duplicate_rows_collapsed": 34,
+  "duplicate_rule": "events are distinct on (time, userdom, src_comp, dst_comp); n_raw_rows counts the collapsed rows",
+  "matching_rule": {
+    "time_tolerance_s": 0,
+    "user": "red-team userdom == auth src_userdom",
+    "computers": "same src_comp and dst_comp",
+    "audit_match_rates_by_tolerance": [
+      {
+        "tolerance_s": 0,
+        "user_field": "src_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 0.986648865153538,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 2
+      },
+      {
+        "tolerance_s": 0,
+        "user_field": "dst_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 0.986648865153538,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 2
+      },
+      {
+        "tolerance_s": 0,
+        "user_field": "either_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 0.986648865153538,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 2
+      },
+      {
+        "tolerance_s": 0,
+        "user_field": "any_user(pair only)",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.0427236315086783,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 3
+      },
+      {
+        "tolerance_s": 1,
+        "user_field": "src_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 0.9893190921228304,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 2
+      },
+      {
+        "tolerance_s": 1,
+        "user_field": "dst_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 0.9893190921228304,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 2
+      },
+      {
+        "tolerance_s": 1,
+        "user_field": "either_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 0.9893190921228304,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 2
+      },
+      {
+        "tolerance_s": 1,
+        "user_field": "any_user(pair only)",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.0453938584779707,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 3
+      },
+      {
+        "tolerance_s": 60,
+        "user_field": "src_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.2309746328437918,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 4
+      },
+      {
+        "tolerance_s": 60,
+        "user_field": "dst_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.2309746328437918,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 4
+      },
+      {
+        "tolerance_s": 60,
+        "user_field": "either_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.2309746328437918,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 4
+      },
+      {
+        "tolerance_s": 60,
+        "user_field": "any_user(pair only)",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.5193591455273698,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 11
+      },
+      {
+        "tolerance_s": 3600,
+        "user_field": "src_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.7983978638184246,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 6
+      },
+      {
+        "tolerance_s": 3600,
+        "user_field": "dst_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.7983978638184246,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 6
+      },
+      {
+        "tolerance_s": 3600,
+        "user_field": "either_user",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 1.7983978638184246,
+        "median_matches_if_matched": 1.0,
+        "max_matches": 6
+      },
+      {
+        "tolerance_s": 3600,
+        "user_field": "any_user(pair only)",
+        "matched_rows": 735,
+        "match_rate": 0.9813084112149533,
+        "mean_matches_per_row": 3.1815754339118825,
+        "median_matches_if_matched": 2.0,
+        "max_matches": 29
+      }
+    ]
+  },
+  "events_with_exact_auth_match": 701,
+  "raw_rows_with_exact_auth_match": 735,
+  "events_in_window_graph": 701,
+  "unmatchable": {
+    "pairs_never_in_auth": 6,
+    "events": 14,
+    "raw_rows": 14,
+    "pairs": [
+      {
+        "src_comp": 5298,
+        "dst_comp": 3504
+      },
+      {
+        "src_comp": 5298,
+        "dst_comp": 5259
+      },
+      {
+        "src_comp": 5298,
+        "dst_comp": 5263
+      },
+      {
+        "src_comp": 5298,
+        "dst_comp": 5673
+      },
+      {
+        "src_comp": 5298,
+        "dst_comp": 7785
+      },
+      {
+        "src_comp": 5298,
+        "dst_comp": 8122
+      }
+    ]
+  },
+  "positive_edge_hours": 507,
+  "positive_edge_hours_in_graph": 500,
+  "positive_host_hours": 598,
+  "hours_with_labels": 84,
+  "hour_range": [
+    41,
+    710
+  ],
+  "self_loops": 0,
+  "elapsed_sec": 13.6
+}

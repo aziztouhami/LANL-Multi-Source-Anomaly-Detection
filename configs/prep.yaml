@@ -1,0 +1,57 @@
+# Step 4 — cleaning rules + entity/ID encoding. Frequency-based choices (vocab sizes,
+# sequence lengths, normalisation) are NOT here: they are fitted on train in step 5.
+paths:
+  clean_dir: data/clean
+  mappings_dir: data/mappings
+  prep_report_dir: reports/prep
+
+null_category: "NULL"            # structural nulls become an explicit category (never imputed)
+
+user_parsing:
+  split_on: first_at             # split user@domain on the FIRST "@"
+  strip_leading_at_in_domain: true   # "U5474@@win.alnl.gov" -> domain "win.alnl.gov"
+  unknown_domain: UNKNOWN_DOMAIN     # domain "?" or "" or missing -> UNKNOWN_DOMAIN ("C123$@?")
+  null_user: "NULL"
+
+user_categories:                 # order = enum code order after NULL
+  - MACHINE                      # user_name ends with "$"
+  - USER                         # U<digits>
+  - ANONYMOUS                    # ANONYMOUS LOGON
+  - SYSTEM
+  - LOCAL_SERVICE
+  - NETWORK_SERVICE
+  - OTHER
+
+auth_type:
+  canonical_ms_package: MICROSOFT_AUTHENTICATION_PACKAGE_V1_0
+  truncated_prefix: MICROSOFT_AUTH   # every value with this prefix -> canonical name
+
+ports:
+  anon_prefix: "N"               # anonymised ports ("N10451") -> port_is_anon, port_num = -1
+
+time:
+  hour_dtype: int32
+  day_dtype: int16
+
+self_loops: flag_only            # is_self_loop column; becomes a node feature later, not an edge
+
+parquet:
+  compression: zstd
+  row_group_size: 2000000
+
+enum_columns:
+  auth: [auth_type, logon_type, auth_orient, outcome]
+  proc: [start_end]
+  flows: [protocol]
+
+# ---------------------------------------------------------------- Step 5: train-only fitting
+vocab:
+  special_tokens: {PAD: 0, UNK: 1, CLS: 2, MASK: 3}   # real tokens start at 4 (shared by proc and dns)
+  coverage: 0.995          # K = smallest k covering >= 99.5% of TRAIN events ...
+  min_count: 5             # ... among names with train count >= 5 ...
+  max_size: 2000           # ... capped at 2000 (ties broken by ID)
+port_buckets:
+  own_bucket_min_share: 0.005   # numeric dst ports with >= 0.5% of train flows get their own bucket
+  max_own_buckets: 16
+  wellknown_max: 1023           # < 1024 -> WELLKNOWN_OTHER
+  registered_max: 49151         # 1024-49151 -> REGISTERED_OTHER, >= 49152 -> DYNAMIC_OTHER

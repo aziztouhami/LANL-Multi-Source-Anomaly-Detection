@@ -1,0 +1,38 @@
+rule,source,column,counter,count,share_of_rows,description,audit_finding
+a,auth,dst_user,leading_at_stripped,1,9.510852490911146e-10,user@domain split on first '@'; extra leading '@' stripped from domain,one value 'U5474@@win.alnl.gov' (audit 2: other_category_users)
+a,auth,dst_user,no_at_sign->UNKNOWN_DOMAIN,0,0.0,no '@' at all -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,auth,dst_user,domain_empty->UNKNOWN_DOMAIN,2,1.9021704981822293e-9,empty or missing domain -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,auth,dst_user,domain_question_mark->UNKNOWN_DOMAIN,7790081,0.007409031128324959,domain '?' -> UNKNOWN_DOMAIN,~7.8M auth values like 'C123$@?' (audit 2: literal '?' domain)
+a,auth,src_user,domain_question_mark->UNKNOWN_DOMAIN,7787721,0.007406786567137104,domain '?' -> UNKNOWN_DOMAIN,~7.8M auth values like 'C123$@?' (audit 2: literal '?' domain)
+a,auth,src_user,leading_at_stripped,0,0.0,user@domain split on first '@'; extra leading '@' stripped from domain,one value 'U5474@@win.alnl.gov' (audit 2: other_category_users)
+a,auth,src_user,no_at_sign->UNKNOWN_DOMAIN,0,0.0,no '@' at all -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,auth,src_user,domain_empty->UNKNOWN_DOMAIN,1,9.510852490911146e-10,empty or missing domain -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,proc,user,leading_at_stripped,0,0.0,user@domain split on first '@'; extra leading '@' stripped from domain,one value 'U5474@@win.alnl.gov' (audit 2: other_category_users)
+a,proc,user,domain_question_mark->UNKNOWN_DOMAIN,0,0.0,domain '?' -> UNKNOWN_DOMAIN,~7.8M auth values like 'C123$@?' (audit 2: literal '?' domain)
+a,proc,user,domain_empty->UNKNOWN_DOMAIN,0,0.0,empty or missing domain -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,proc,user,no_at_sign->UNKNOWN_DOMAIN,0,0.0,no '@' at all -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,redteam,user,domain_question_mark->UNKNOWN_DOMAIN,0,0.0,domain '?' -> UNKNOWN_DOMAIN,~7.8M auth values like 'C123$@?' (audit 2: literal '?' domain)
+a,redteam,user,no_at_sign->UNKNOWN_DOMAIN,0,0.0,no '@' at all -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+a,redteam,user,leading_at_stripped,0,0.0,user@domain split on first '@'; extra leading '@' stripped from domain,one value 'U5474@@win.alnl.gov' (audit 2: other_category_users)
+a,redteam,user,domain_empty->UNKNOWN_DOMAIN,0,0.0,empty or missing domain -> UNKNOWN_DOMAIN,defensive (not seen in the audit)
+b,auth,dst_user,category_OTHER,0,0.0,user category OTHER (not machine/U<n>/special),audit 2: almost all accounts fall into named categories
+b,auth,src_user,category_OTHER,0,0.0,user category OTHER (not machine/U<n>/special),audit 2: almost all accounts fall into named categories
+b,proc,user,category_OTHER,0,0.0,user category OTHER (not machine/U<n>/special),audit 2: almost all accounts fall into named categories
+b,redteam,user,category_OTHER,0,0.0,user category OTHER (not machine/U<n>/special),audit 2: almost all accounts fall into named categories
+c,auth,auth_type,truncated->MS_PACKAGE,111655,0.00010619342348726841,truncated MICROSOFT_AUTH* -> MICROSOFT_AUTHENTICATION_PACKAGE_V1_0,audit 3: 17 truncated variants of the same package name
+d,auth,auth_orient,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,auth,auth_type,null->NULL,583350819,0.5548163589961207,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,auth,dst_user,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,auth,logon_type,null->NULL,147250039,0.14004734002099134,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,auth,outcome,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,auth,src_user,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,flows,dst_port,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,flows,protocol,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,flows,src_port,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,proc,proc_name,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,proc,start_end,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,proc,user,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+d,redteam,user,null->NULL,0,0.0,null -> 'NULL' category (never imputed),audit 3: nulls are structural (LogOff / TGS / TGT / AuthMap)
+e,flows,dst_port,anonymised(flag),83621937,0.6433574550630382,port_is_anon flag (+ port_num=-1),audit 3: anonymised N-ports are 64% of dst_port values
+e,flows,src_port,anonymised(flag),92362157,0.710601600530406,port_is_anon flag (+ port_num=-1),audit 3: anonymised N-ports are 64% of dst_port values
+g,auth,is_self_loop,flagged_true,595498997,0.5663703118952539,is_self_loop flag (kept as rows; node feature later),audit 3: 56.6% of auth events are self-loops
