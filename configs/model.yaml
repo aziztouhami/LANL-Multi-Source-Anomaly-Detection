@@ -1,0 +1,53 @@
+
+model:
+  auth:
+    node_dim: 26
+    edge_dim: 28
+    hidden_dim: 128
+    num_layers: 2
+    dropout: 0.1
+
+  fusion:
+    input_dim: 128
+    num_sources: 4
+    hidden_dim: 128
+    dropout: 0.1
+
+  temporal:
+    input_dim: 128
+    hidden_dim: 128
+    num_layers: 1
+    dropout: 0.1
+
+  edge_scorer:
+    embedding_dim: 128
+    hidden_dim: 128
+    dropout: 0.1
+
+  process:
+    vocab_size: 805
+    start_end_size: 3
+    user_cat_size: 8
+    scalar_dim: 5
+    max_length: 129
+    hidden_dim: 128
+    num_heads: 4
+    num_layers: 2
+    feedforward_dim: 256
+    dropout: 0.1
+    chunk_size: 128
+
+  dns:
+    vocab_size: 561
+    scalar_dim: 3
+    max_length: 33
+    hidden_dim: 128
+    dropout: 0.1
+
+  flows:
+    input_dim: 27
+    scalar_dim: 3
+    num_bins: 60
+    conv_channels: 64
+    hidden_dim: 128
+    dropout: 0.1
