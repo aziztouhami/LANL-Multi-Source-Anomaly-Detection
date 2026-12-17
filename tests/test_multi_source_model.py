@@ -19,12 +19,15 @@ pytestmark = requires_data
 
 
 def build_model() -> MultiSourceModel:
+    torch.manual_seed(0)
     cfg = yaml.safe_load((ROOT / "configs" / "model.yaml").read_text())["model"]
     return MultiSourceModel(cfg)
 
 
 def load_sample():
-    dataset = TemporalEdgeDataset("train", mode="train", max_target_positives=64)
+    dataset = TemporalEdgeDataset(
+        "train", mode="train", window=2, max_target_positives=64
+    )
     return dataset[0]
 
 
