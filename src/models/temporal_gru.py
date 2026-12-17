@@ -2,6 +2,7 @@
 import torch
 import torch.nn as nn
 
+
 class TemporalGRU(nn.Module):
     """
     Processes chronological fused host representations.
