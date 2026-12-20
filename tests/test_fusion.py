@@ -102,3 +102,28 @@ def test_non_finite_embeddings():
 
     with pytest.raises(ValueError):
         model(embeddings, masks)
+
+
+# --------------------------------------------------------------------------- fusion strategies (ablation knob)
+@pytest.mark.parametrize("strategy", MultiSourceFusion.STRATEGIES)
+def test_every_strategy_masks_missing_sources_and_backprops(strategy):
+    torch.manual_seed(0)
+    model = MultiSourceFusion(input_dim=8, hidden_dim=16, strategy=strategy)
+    model.eval()
+    embeddings = torch.randn(3, 4, 8, requires_grad=True)
+    masks = torch.tensor([[True, False, True, False], [False, True, False, True], [False] * 4])
+
+    changed = embeddings.detach().clone()
+    changed[~masks] = 100000.0
+    out = model(embeddings, masks)
+    assert out.shape == (3, 16)
+    assert torch.allclose(out, model(changed, masks), atol=1e-5)
+    assert torch.equal(out[2], torch.zeros(16))             # host without any source
+
+    out.sum().backward()
+    assert torch.isfinite(embeddings.grad).all()
+
+
+def test_unknown_strategy_rejected():
+    with pytest.raises(ValueError, match="strategy"):
+        MultiSourceFusion(input_dim=8, strategy="sum")

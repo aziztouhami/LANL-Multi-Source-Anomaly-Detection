@@ -68,6 +68,48 @@ writes `reports/prep/check_dataset_quick.txt`. Optionally, verify every file has
 !python /kaggle/input/<dataset-name>/verify_package.py --package /kaggle/input/<dataset-name> --repo .
 ```
 
+## 6. Train, score and evaluate the model
+
+Training reads `configs/model.yaml` (sizes) and `configs/train.yaml` (epochs, learning rate, ...). On Kaggle, set
+`num_workers: 2` in `configs/train.yaml` to load the next hour while the GPU works.
+
+```python
+!python src/train/train.py --epochs 1 --max-train-hours 3 --max-val-hours 2   # smoke run first (a few minutes)
+!python src/train/train.py                                                    # full training
+!python src/train/score.py                                                    # scores for hours 192-887
+!python src/eval/baselines.py                                                 # baseline scores (not in the package)
+!python src/eval/evaluate.py --methods random train_rarity novelty causal_rarity src_fanout multi_source
+```
+
+Checkpoints, `history.json` and logs go to `checkpoints/multi_source/`; scores to `$LANL_OUTPUT_ROOT/scores/multi_source/`.
+If the session stops, `python src/train/train.py --resume` continues from `last.pt`. The package has no score files, so
+run `python src/eval/baselines.py` once before `evaluate.py` (it writes the five baseline scores).
+
+## 7. Experiments: fusion strategies and source ablations
+
+`scripts/run_experiments.sh` trains, scores and evaluates named runs; each run is the default configuration plus
+`--set` overrides, with its own `checkpoints/<name>/` and `scores/<name>/` folder.
+
+| group | runs | question |
+|---|---|---|
+| `main` | `multi_source` | the complete model (concat fusion, four sources) |
+| `fusion` | `fusion_mean`, `fusion_attention` | does the fusion strategy matter? |
+| `single` | `only_auth`, `only_proc`, `only_flows`, `only_dns` | how good is each encoder alone? |
+| `loo` | `no_auth`, `no_proc`, `no_flows`, `no_dns` | what does each source add to the full model? |
+
+```python
+!bash scripts/run_experiments.sh main            # first: the full model
+!EPOCHS=5 bash scripts/run_experiments.sh fusion single loo
+```
+
+Already scored runs are skipped and interrupted ones resume from `last.pt`, so the command can simply be repeated in
+a new session (after restoring `checkpoints/` and the score folders, see the notes). At the end it runs `evaluate.py`
+and `src/eval/compare.py`, which writes `reports/results/comparison.md` (T1/T2 PR-AUC, ROC-AUC, Precision@K, gain over
+the best baseline `causal_rarity`, T1 PR-AUC 0.0018) and the same table excluding source host C17693.
+Hyperparameters can be tuned the same way, e.g.
+`python src/train/train.py --method-name lr5e-4 --set learning_rate=0.0005`; select on `val_ap` in `history.json`,
+never on the test metrics.
+
 ## Notes
 
 - Use the setup in `README.md` ("Using the prepared data in a model") to build `TemporalEdgeDataset` samples.

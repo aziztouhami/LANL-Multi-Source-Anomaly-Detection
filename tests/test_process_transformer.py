@@ -160,3 +160,28 @@ def test_deterministic_in_eval_mode(model, inputs):
     second, _ = run_model(model, inputs)
 
     torch.testing.assert_close(first, second)
+
+
+def test_length_grouping_matches_one_sequence_at_a_time():
+    """Sorting by length and trimming padding must not change any host embedding."""
+    torch.manual_seed(0)
+    model = ProcessTransformer(vocab_size=20, max_length=12, hidden_dim=8, num_heads=2, num_layers=1,
+                               feedforward_dim=16, dropout=0.0, chunk_size=3).eval()
+    lengths = torch.tensor([12, 1, 5, 3, 9, 2, 7])
+    n = len(lengths)
+    pad = torch.arange(12).unsqueeze(0) >= lengths.unsqueeze(1)
+    tokens = torch.randint(3, 20, (n, 12)).masked_fill(pad, 0)
+    start_end = torch.randint(0, model.start_end_size, (n, 12))
+    user_cat = torch.randint(0, model.user_cat_size, (n, 12))
+    scalars = torch.randn(n, 5)
+    host_idx = torch.tensor([0, 0, 1, 2, 2, 2, 4])
+    with torch.no_grad():
+        out, present = model(tokens, start_end, user_cat, pad, scalars, host_idx, 5)
+        expected = torch.zeros(5, 8)
+        for i in range(n):
+            one, _ = model(tokens[i:i + 1], start_end[i:i + 1], user_cat[i:i + 1], pad[i:i + 1], scalars[i:i + 1],
+                           torch.zeros(1, dtype=torch.long), 1)
+            expected[host_idx[i]] += one[0]
+        expected /= torch.bincount(host_idx, minlength=5).clamp(min=1).unsqueeze(1)
+    assert torch.allclose(out, expected, atol=1e-5)
+    assert present.tolist() == [True, True, True, False, True]

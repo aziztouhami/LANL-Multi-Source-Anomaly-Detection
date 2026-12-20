@@ -45,6 +45,18 @@ def test_split_hash_check():
         check_split_hash({"split_hash": "deadbeef"})
 
 
+def test_split_hash_ignores_line_endings_but_not_content(tmp_path, monkeypatch):
+    from src.data import prep_utils as PU
+    lf = PU.SPLITS_PATH.read_bytes().replace(b"\r\n", b"\n")
+    hashes = []
+    for content in (lf, lf.replace(b"\n", b"\r\n"), lf.replace(b"192", b"193", 1)):
+        path = tmp_path / "splits.yaml"
+        path.write_bytes(content)
+        monkeypatch.setattr(PU, "SPLITS_PATH", path)
+        hashes.append(PU.split_hash())
+    assert hashes[0] == hashes[1] != hashes[2]
+
+
 # ----------------------------------------------------------------------- vocab choice
 def test_choose_vocab_coverage_mincount_ties():
     # ids 10,11 tie (count 50): tie broken by smaller id first

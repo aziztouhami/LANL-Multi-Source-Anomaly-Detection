@@ -1,0 +1,25 @@
+# Training and scoring settings for src/train/train.py and src/train/score.py (hand-written).
+# Model sizes live in configs/model.yaml; data decisions in configs/dataset.yaml.
+
+method_name: multi_source        # folder name under data/scores/ and checkpoints/
+
+seed: 495                        # same base seed as the rest of the project
+device: auto                     # auto = cuda if available, else mps (Apple GPU), else cpu
+
+# Optimisation (one step = one target hour with its 24 context hours)
+epochs: 10
+learning_rate: 0.001
+weight_decay: 0.0001
+grad_clip_norm: 1.0              # clip the gradient norm: GRUs and Transformers can produce rare huge gradients
+shuffle: true                    # random order of training hours each epoch (slower: no context reuse in the cache)
+num_workers: 0                   # DataLoader worker processes; 2 on Kaggle, 0 is the safest on Windows/macOS
+
+# Target edges per training hour. An hour has ~45k positive edges x (1 + 10 negatives) ~= 500k pairs.
+# Subsampling positives bounds the cost of the edge scorer; null = use every positive edge.
+max_target_positives: 4096
+
+# Early stopping on the self-supervised validation metric (edge-existence average precision on hours 192-239).
+# Red-team ground truth is NEVER used here: it is only read by src/eval/evaluate.py after scoring.
+early_stopping_patience: 3
+
+log_every: 20                    # print the running training loss every N steps
