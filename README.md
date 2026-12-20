@@ -11,8 +11,11 @@ CS495 Deep Learning, Fall 2026: Mohamed Aziz Touhami, Ilyes Fatnassi, Tarak Ben 
 
 ## Status
 
-Data preparation is complete (Deliverable 2, see `notebooks/D2_Dataset_and_Preprocessing.ipynb`); the model phase
-is in progress. Best baseline to beat: PR-AUC 0.0018 on test period T1 (edge-hour unit, `notebooks/03_baselines.ipynb`).
+Data preparation is complete (Deliverable 2, see `notebooks/D2_Dataset_and_Preprocessing.ipynb`). The model
+(`src/models/`) has been trained for 10 epochs and evaluated. It does **not** beat the best baseline: PR-AUC on test period
+T1 is 0.0004, against 0.0018 for `causal_rarity` (edge-hour unit). Results and analysis are in
+[docs/report.md](docs/report.md); the source and fusion experiments are still running.
+A line-by-line guide to the model and training code is in [docs/model.md](docs/model.md).
 
 ## Dataset
 
@@ -76,6 +79,24 @@ Write one score per edge of `test[i]["target"]` (same order; higher = more suspi
 `reports/results/<method>.json` and `reports/results/baselines.csv`. Iterate target hours in chronological order:
 consecutive hours share their context through the cache.
 
+## Train, score and evaluate the model
+
+    python src/train/train.py --epochs 1 --max-train-hours 3 --max-val-hours 2   # smoke run
+    python src/train/train.py      # self-supervised training -> checkpoints/multi_source/best.pt
+    python src/train/score.py      # anomaly scores (-logit) for hours 192-887 -> data/scores/multi_source/
+    python src/eval/evaluate.py --methods random train_rarity novelty causal_rarity src_fanout multi_source
+
+Model sizes are in `configs/model.yaml`, training settings in `configs/train.yaml`. The model learns which edges
+normally exist (real edges of hour t vs sampled non-edges) and is selected on the same task over the validation
+hours; red-team labels are only read by `evaluate.py`. On Kaggle see [docs/kaggle.md](docs/kaggle.md), section 6.
+
+## Demo application
+
+    streamlit run app/streamlit_app.py
+
+Shows the results of every method, the most suspicious connections of a test period and the activity of one computer.
+It needs `data/` and score files (the steps above). Known red-team activity is marked on screen for checking only.
+
 ## Rules
 
 - Red-team labels are for evaluation only. Code under `src/data`, `src/train` and `src/models` must never read them;
@@ -91,17 +112,17 @@ Work on a branch `feature/<part>` (for example `feature/gnn-encoder`), open a pu
 
 ## Repository structure
 
-    configs/     split, feature, evaluation and dataset configuration (YAML)
+    configs/     split, feature, evaluation, dataset, model and training configuration (YAML)
     src/data/    conversion, audit, cleaning, encoding, vocabularies, hourly windows, PyTorch Dataset
     src/eval/    labels (evaluation only), metrics, baselines, evaluation harness
-    src/models/  model code (model phase)
-    src/train/   training code (model phase)
+    src/models/  the four encoders, fusion, temporal GRU, edge scorer and the full MultiSourceModel
+    src/train/   training loop, scoring script, validation metrics, checkpoint helpers
+    app/         Streamlit demo application
     src/utils/   configuration and path helpers (LANL_DATA_ROOT, LANL_OUTPUT_ROOT)
     scripts/     pipeline runner and packaging helpers
     tests/       pytest suite
     notebooks/   D2 notebook, 01 audit, 02 preprocessing, 03 baselines (and their builder scripts)
     reports/     small outputs read by the notebooks (csv, json, txt, md, png)
-    docs/        Kaggle data package guide
-    app/         demo application (later)
-    checkpoints/ model checkpoints (not versioned)
+    docs/        model and training guide (model.md), Kaggle data package guide (kaggle.md)
+    checkpoints/ model checkpoints, created by training (not versioned)
     data/        not versioned: built by the pipeline or taken from the Kaggle package

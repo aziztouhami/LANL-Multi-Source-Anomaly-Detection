@@ -1,8 +1,5 @@
-
 import torch
 import torch.nn as nn
-
-from scripts.run_pipeline import PY
 
 
 class TemporalGRU(nn.Module):

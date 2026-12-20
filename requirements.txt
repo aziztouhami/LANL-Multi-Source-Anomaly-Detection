@@ -17,6 +17,9 @@ black==26.10.1          # used by notebooks/_nbtools.py to format the generated 
 # Deep learning (CPU build; on a CUDA machine install the matching torch build from pytorch.org first)
 torch==2.15.0
 torch_geometric==2.8.1
+# Demo application
+streamlit==1.68.0
+altair==6.4.0
 # Tests
 pytest==9.2.0
 scikit-learn==1.9.1     # reference implementation for tests/test_metrics.py

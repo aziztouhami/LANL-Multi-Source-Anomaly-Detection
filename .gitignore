@@ -1,8 +1,7 @@
 # Data and large artifacts are never versioned (anchored with "/" so src/data/ is NOT ignored)
 /data/
 /deliverables/
-/checkpoints/*
-!/checkpoints/.gitkeep
+/checkpoints/
 *_debug/
 *.parquet
 *.npz

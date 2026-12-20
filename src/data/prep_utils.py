@@ -122,8 +122,13 @@ class LeakageError(RuntimeError):
 
 
 def split_hash() -> str:
-    """sha256 of configs/splits.yaml; stored in every fitted artifact, checked by step 6."""
-    return hashlib.sha256(SPLITS_PATH.read_bytes()).hexdigest()
+    """sha256 of configs/splits.yaml; stored in every fitted artifact, checked by step 6.
+
+    Hashed with CRLF line endings whatever the checkout uses: the data package was built on Windows (CRLF), while git
+    checks the file out with LF on macOS, Linux and Kaggle. Any change to the content still changes the hash.
+    """
+    text = SPLITS_PATH.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(text.replace(b"\n", b"\r\n")).hexdigest()
 
 
 def check_split_hash(meta: dict, what: str = "artifact") -> None:

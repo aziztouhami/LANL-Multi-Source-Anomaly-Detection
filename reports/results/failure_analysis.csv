@@ -1,0 +1,33 @@
+part,method,question,group,edges,redteam,redteam_detected,alerts_per_day,alerts_per_day_to_reach_half
+test_T1,causal_rarity,all,all edges,5391034,200,82.0,6058.2,12469.0
+test_T1,causal_rarity,source,C17693,353,195,82.0,34.6,12332.8
+test_T1,causal_rarity,source,other computers,5390681,5,0.0,6023.6,61183.6
+test_T1,causal_rarity,pair history,never seen before,30291,82,82.0,6058.2,3859.2
+test_T1,causal_rarity,pair history,seen in 1-5 earlier hours,116963,99,0.0,0.0,16642.8
+test_T1,causal_rarity,pair history,seen in more than 5,5243780,19,0.0,0.0,33240.0
+test_T1,causal_rarity,24 h context,both computers active,5353323,189,76.0,4827.8,12469.0
+test_T1,causal_rarity,24 h context,one or both absent,37711,11,6.0,1230.4,5294.2
+test_T1,multi_source,all,all edges,5391034,200,0.0,291.4,41225.9
+test_T1,multi_source,source,C17693,353,195,0.0,0.0,40681.6
+test_T1,multi_source,source,other computers,5390681,5,0.0,291.4,121251.8
+test_T1,multi_source,pair history,never seen before,30291,82,0.0,126.2,31117.0
+test_T1,multi_source,pair history,seen in 1-5 earlier hours,116963,99,0.0,88.0,47896.8
+test_T1,multi_source,pair history,seen in more than 5,5243780,19,0.0,77.2,88458.6
+test_T1,multi_source,24 h context,both computers active,5353323,189,0.0,291.4,43134.0
+test_T1,multi_source,24 h context,one or both absent,37711,11,0.0,0.0,3907.0
+test_T2,causal_rarity,all,all edges,15989193,60,30.0,3946.1696969696973,3885.9333333333334
+test_T2,causal_rarity,source,C17693,86,52,28.0,2.8666666666666667,2869.1666666666665
+test_T2,causal_rarity,source,other computers,15989107,8,2.0,3943.3030303030305,37686.73333333333
+test_T2,causal_rarity,pair history,never seen before,35104,7,7.0,2340.266666666667,2069.9333333333334
+test_T2,causal_rarity,pair history,seen in 1-5 earlier hours,149960,42,23.0,1605.9030303030304,2869.1666666666665
+test_T2,causal_rarity,pair history,seen in more than 5,15804129,11,0.0,0.0,29026.2
+test_T2,causal_rarity,24 h context,both computers active,15895434,57,29.0,3216.4444444444443,3573.9333333333334
+test_T2,causal_rarity,24 h context,one or both absent,93759,3,1.0,729.7252525252526,27601.0
+test_T2,multi_source,all,all edges,15989193,60,1.0,121.53333333333333,15882.0
+test_T2,multi_source,source,C17693,86,52,1.0,0.06666666666666667,14089.133333333333
+test_T2,multi_source,source,other computers,15989107,8,0.0,121.46666666666667,45594.23333333333
+test_T2,multi_source,pair history,never seen before,35104,7,0.0,30.333333333333332,6184.533333333334
+test_T2,multi_source,pair history,seen in 1-5 earlier hours,149960,42,1.0,28.2,15279.033333333333
+test_T2,multi_source,pair history,seen in more than 5,15804129,11,0.0,63.0,40682.933333333334
+test_T2,multi_source,24 h context,both computers active,15895434,57,1.0,121.53333333333333,15862.066666666668
+test_T2,multi_source,24 h context,one or both absent,93759,3,0.0,0.0,50809.6

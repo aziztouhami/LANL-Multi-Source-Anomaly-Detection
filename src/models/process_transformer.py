@@ -1,7 +1,8 @@
 
 import torch
 import torch.nn as nn
-from torch.utils.checkpoint import checkpoint
+
+from src.models.checkpointing import replay_checkpoint
 
 
 class ProcessTransformer(nn.Module):
@@ -95,6 +96,7 @@ class ProcessTransformer(nn.Module):
         self.transformer = nn.TransformerEncoder(
             encoder_layer,
             num_layers=num_layers,
+            enable_nested_tensor=False,  # its fast path is not implemented on Apple GPUs (MPS)
         )
 
         self.output_norm = nn.LayerNorm(hidden_dim)
@@ -215,32 +217,39 @@ class ProcessTransformer(nn.Module):
 
         host_present = counts > 0
 
+        # Group sequences of similar length so that each chunk can drop its trailing padding: real sequences
+        # average ~29 of 129 positions. Padding is masked out anyway, so this only saves work.
+        lengths = ((~proc_pad_mask) * (positions + 1)).amax(dim=1)
+        lengths, order = torch.sort(lengths, stable=True)
+        lengths = lengths.tolist()
+
         # Process sequences in smaller chunks to reduce peak memory.
         for start in range(0, num_processes, self.chunk_size):
             end = min(start + self.chunk_size, num_processes)
+            chunk = order[start:end]
+            chunk_len = lengths[end - 1]                  # longest sequence of this chunk
 
-            tokens = proc_tokens[start:end]
-            start_end = proc_start_end[start:end]
-            user_cat = proc_user_cat[start:end]
-            pad_mask = proc_pad_mask[start:end]
-            scalars = proc_scalars[start:end]
-            host_idx = proc_host_idx[start:end]
+            tokens = proc_tokens[chunk, :chunk_len]
+            start_end = proc_start_end[chunk, :chunk_len]
+            user_cat = proc_user_cat[chunk, :chunk_len]
+            pad_mask = proc_pad_mask[chunk, :chunk_len]
+            scalars = proc_scalars[chunk]
+            host_idx = proc_host_idx[chunk]
 
             x = (
                 self.token_embedding(tokens.long())
                 + self.start_end_embedding(start_end.long())
                 + self.user_cat_embedding(user_cat.long())
-                + self.position_embedding(positions)
+                + self.position_embedding(positions[:, :chunk_len])
             )
 
             # Recompute Transformer activations during backward
             # to reduce training memory consumption.
             if self.training and torch.is_grad_enabled():
-                x = checkpoint(
+                x = replay_checkpoint(
                     self._transform_chunk,
                     x,
                     pad_mask,
-                    use_reentrant=False,
                 )
             else:
                 x = self._transform_chunk(x, pad_mask)
