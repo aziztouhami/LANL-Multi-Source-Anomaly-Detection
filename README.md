@@ -95,7 +95,15 @@ hours; red-team labels are only read by `evaluate.py`. On Kaggle see [docs/kaggl
     streamlit run app/streamlit_app.py
 
 Shows the results of every method, the most suspicious connections of a test period and the activity of one computer.
-It needs `data/` and score files (the steps above). Known red-team activity is marked on screen for checking only.
+The tabs *Results*, *Experiments* and *Missed attacks* work straight after cloning, without the dataset:
+
+    python -m venv .venv
+    source .venv/bin/activate            # Windows: .venv\Scripts\activate
+    pip install streamlit altair polars numpy pyyaml matplotlib
+    streamlit run app/streamlit_app.py
+
+*Suspicious connections* and *Explore a computer* also need `data/` and score files (the steps above). Known red-team
+activity is marked on screen for checking only.
 
 ## Rules
 
