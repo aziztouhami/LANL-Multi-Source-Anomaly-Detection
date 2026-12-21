@@ -17,6 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from src.data.dataset import PairHistory  # noqa: E402
 from src.data.prep_utils import check_split_hash, split_hash  # noqa: E402
 from src.models.multi_source_model import MultiSourceModel  # noqa: E402
 from src.utils import paths as P  # noqa: E402
@@ -110,6 +111,14 @@ def sample_to_device(sample: dict, device: torch.device) -> dict:
     out["comp_union"] = sample["comp_union"].to(device)
     out["target"] = {k: (v.to(device) if isinstance(v, torch.Tensor) else v) for k, v in sample["target"].items()}
     return out
+
+
+def pair_history_for(model_cfg: dict) -> PairHistory | None:
+    """The pair-history index when the edge scorer reads it, else None (it takes time and memory to build)."""
+    dim = model_cfg["edge_scorer"].get("pair_dim", 0)
+    if dim not in (0, PairHistory.DIM):
+        raise ValueError(f"edge_scorer.pair_dim must be 0 or {PairHistory.DIM}, got {dim}")
+    return PairHistory() if dim else None
 
 
 # --------------------------------------------------------------------------- model and checkpoints

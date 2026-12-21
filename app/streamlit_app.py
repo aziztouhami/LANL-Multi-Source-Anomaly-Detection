@@ -121,7 +121,8 @@ def experiments_tab() -> None:
         if missing:
             st.info("No results yet for: " + ", ".join(missing) + ".")
         st.caption("The training task is predicting which connections exist. It selects the model, because red-team labels may not. "
-                   "A better score there does not guarantee better attack detection. One random seed per run.")
+                   "A better score there does not guarantee better attack detection. One random seed per run. "
+                   "Pair history was added after the first test results were known, so its gain needs confirming on new data.")
     history = D.training_history()
     if not history.is_empty():
         st.subheader("Training of the full model")

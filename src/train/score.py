@@ -26,7 +26,7 @@ if str(ROOT) not in sys.path:
 from src.data.dataset import TemporalEdgeDataset  # noqa: E402
 from src.data.prep_utils import save_json, split_hash  # noqa: E402
 from src.train.common import (build_model, checkpoint_dir, load_checkpoint, load_train_config, make_run_logger,  # noqa: E402
-                              pick_device, prune_hour_cache, sample_to_device)
+                              pair_history_for, pick_device, prune_hour_cache, sample_to_device)
 from src.utils import paths as P  # noqa: E402
 
 SCORED_SPLITS = ("val", "test", "quiet")     # hours 192-887: what evaluate.py reads (thresholds on val, results on test)
@@ -78,8 +78,9 @@ def main() -> int:
 
     t0 = time.time()
     hours = []
+    pairs = pair_history_for(ckpt["model_config"])
     for split in SCORED_SPLITS:
-        ds = TemporalEdgeDataset(split, mode="score")
+        ds = TemporalEdgeDataset(split, mode="score", pair_history=pairs)
         n = score_split(model, ds, out_dir, device, args.force, log)
         hours += ds.targets
         log.info(f"{split}: {len(ds)} hours, {n} written")
@@ -89,6 +90,7 @@ def main() -> int:
                "(24 context hours, all four sources)", "checkpoint": P.rel(ckpt_path), "checkpoint_epoch": ckpt["epoch"],
                "model_sources": ckpt["model_config"].get("sources") or ["auth", "proc", "flows", "dns"],
                "fusion_strategy": ckpt["model_config"]["fusion"].get("strategy", "concat"),
+               "pair_dim": ckpt["model_config"]["edge_scorer"].get("pair_dim", 0),
                "elapsed_sec": round(time.time() - t0, 1)}, out_dir / "meta.json")
     log.info(f"done in {time.time() - t0:.0f}s -> {P.rel(out_dir)}")
     return 0

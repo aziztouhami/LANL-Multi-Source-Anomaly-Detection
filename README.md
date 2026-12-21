@@ -14,7 +14,9 @@ CS495 Deep Learning, Fall 2026: Mohamed Aziz Touhami, Ilyes Fatnassi, Tarak Ben 
 Data preparation is complete (Deliverable 2, see `notebooks/D2_Dataset_and_Preprocessing.ipynb`). The model
 (`src/models/`) has been trained for 10 epochs and evaluated. It does **not** beat the best baseline: PR-AUC on test period
 T1 is 0.0004, against 0.0018 for `causal_rarity` (edge-hour unit). Results and analysis are in
-[docs/report.md](docs/report.md), including the source and fusion experiments: none of them beats the baseline on T1.
+[docs/report.md](docs/report.md), including the source and fusion experiments. An extension that
+gives the scorer the history of each pair (`pair_history`) matches the baseline on T1 (0.0019) and exceeds it on T2; it was
+chosen after seeing the test results, so it needs confirmation.
 A line-by-line guide to the model and training code is in [docs/model.md](docs/model.md).
 
 ## Dataset

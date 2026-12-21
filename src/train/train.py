@@ -35,8 +35,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from src.data.dataset import TemporalEdgeDataset, collate_single  # noqa: E402
 from src.train.common import (build_model, checkpoint_dir, count_parameters, load_checkpoint, load_model_config,  # noqa: E402
-                              load_train_config, make_run_logger, apply_overrides, pick_device, prune_hour_cache, sample_to_device,
-                              save_checkpoint, set_seed)
+                              load_train_config, make_run_logger, apply_overrides, pair_history_for, pick_device,
+                              prune_hour_cache, sample_to_device, save_checkpoint, set_seed)
 from src.train.link_metrics import average_precision, roc_auc  # noqa: E402
 
 
@@ -113,8 +113,10 @@ def main() -> int:
 
     # ---- data: train hours with fresh negatives each epoch, validation hours with fixed negatives (epoch 0)
     mtp = cfg["max_target_positives"]
-    train_ds = TemporalEdgeDataset("train", mode="train", seed=cfg["seed"], max_target_positives=mtp)
-    val_ds = TemporalEdgeDataset("val", mode="train", seed=cfg["seed"], epoch=0, max_target_positives=mtp)
+    pairs = pair_history_for(model_cfg)
+    train_ds = TemporalEdgeDataset("train", mode="train", seed=cfg["seed"], max_target_positives=mtp, pair_history=pairs)
+    val_ds = TemporalEdgeDataset("val", mode="train", seed=cfg["seed"], epoch=0, max_target_positives=mtp,
+                                 pair_history=pairs)
     if args.max_train_hours:
         train_ds.targets = train_ds.targets[: args.max_train_hours]
     if args.max_val_hours:

@@ -19,6 +19,7 @@ class EdgeScorer(nn.Module):
         embedding_dim: int = 128,
         hidden_dim: int = 128,
         dropout: float = 0.1,
+        pair_dim: int = 0,
     ):
         super().__init__()
 
@@ -29,10 +30,11 @@ class EdgeScorer(nn.Module):
             raise ValueError("Dropout must be in the range [0, 1)")
 
         self.embedding_dim = embedding_dim
+        self.pair_dim = pair_dim      # > 0: also read facts about the pair itself (PairHistory)
 
         # Concatenate source, destination and element-wise interaction.
         self.mlp = nn.Sequential(
-            nn.Linear(embedding_dim * 3, hidden_dim),
+            nn.Linear(embedding_dim * 3 + pair_dim, hidden_dim),
             nn.ReLU(),
             nn.Dropout(dropout),
             nn.Linear(hidden_dim, 1),
@@ -42,6 +44,7 @@ class EdgeScorer(nn.Module):
         self,
         src_embeddings: torch.Tensor,
         dst_embeddings: torch.Tensor,
+        pair_features: torch.Tensor | None = None,
     ) -> torch.Tensor:
 
         if src_embeddings.ndim != 2 or dst_embeddings.ndim != 2:
@@ -64,10 +67,14 @@ class EdgeScorer(nn.Module):
         if not torch.isfinite(dst_embeddings).all():
             raise ValueError("Destination embeddings contain non-finite values")
 
+        expected = (src_embeddings.shape[0], self.pair_dim)
+        if self.pair_dim and (pair_features is None or tuple(pair_features.shape) != expected):
+            raise ValueError(f"Expected pair features of shape {expected}")
+
         interaction = src_embeddings * dst_embeddings
 
         edge_features = torch.cat(
-            [src_embeddings, dst_embeddings, interaction],
+            [src_embeddings, dst_embeddings, interaction] + ([pair_features] if self.pair_dim else []),
             dim=-1,
         )
 

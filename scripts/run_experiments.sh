@@ -5,7 +5,7 @@
 #   bash scripts/run_experiments.sh fusion single   # several groups
 #   EPOCHS=5 bash scripts/run_experiments.sh loo    # fewer epochs for the ablations
 #
-# Groups: main | ref (the full model again as "full_short": run it with the same EPOCHS as the ablations) | fusion (mean, attention) | single (one encoder each) | loo (leave one source out) | all
+# Groups: main | ref (the full model again as "full_short": run it with the same EPOCHS as the ablations) | fusion (mean, attention) | single (one encoder each) | loo (leave one source out) | pair (the scorer also reads the pair's past connections; not in "all") | all
 # A run whose scores already exist (data/scores/<name>/meta.json) is skipped, so the script can be re-run after a
 # Kaggle session stops. Training resumes from last.pt when a run has one but no best score yet.
 set -euo pipefail
@@ -27,6 +27,7 @@ overrides() {
     no_proc)          echo "model.sources=[auth,flows,dns]" ;;
     no_flows)         echo "model.sources=[auth,proc,dns]" ;;
     no_dns)           echo "model.sources=[auth,proc,flows]" ;;
+    pair_history)     echo "model.edge_scorer.pair_dim=3" ;;
   esac
 }
 
@@ -39,9 +40,10 @@ for g in "$@"; do
     fusion) selected+=(fusion_mean fusion_attention) ;;
     single) selected+=(only_auth only_proc only_flows only_dns) ;;
     loo)    selected+=(no_auth no_proc no_flows no_dns) ;;
+    pair)   selected+=(pair_history) ;;
     all)    selected+=(multi_source fusion_mean fusion_attention only_auth only_proc only_flows only_dns
                        no_auth no_proc no_flows no_dns) ;;
-    *)      echo "unknown group: $g (main ref fusion single loo all)"; exit 2 ;;
+    *)      echo "unknown group: $g (main ref fusion single loo pair all)"; exit 2 ;;
   esac
 done
 

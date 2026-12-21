@@ -15,6 +15,14 @@ test_T1,multi_source,pair history,seen in 1-5 earlier hours,116963,99,0.0,88.0,4
 test_T1,multi_source,pair history,seen in more than 5,5243780,19,0.0,77.2,88458.6
 test_T1,multi_source,24 h context,both computers active,5353323,189,0.0,291.4,43134.0
 test_T1,multi_source,24 h context,one or both absent,37711,11,0.0,0.0,3907.0
+test_T1,pair_history,all,all edges,5391034,200,3.0,522.4,9302.8
+test_T1,pair_history,source,C17693,353,195,3.0,3.6,8468.8
+test_T1,pair_history,source,other computers,5390681,5,0.0,518.8,31136.8
+test_T1,pair_history,pair history,never seen before,30291,82,3.0,458.0,2460.4
+test_T1,pair_history,pair history,seen in 1-5 earlier hours,116963,99,0.0,45.8,24123.8
+test_T1,pair_history,pair history,seen in more than 5,5243780,19,0.0,18.6,59411.8
+test_T1,pair_history,24 h context,both computers active,5353323,189,1.0,510.2,12280.2
+test_T1,pair_history,24 h context,one or both absent,37711,11,2.0,12.2,1829.8
 test_T2,causal_rarity,all,all edges,15989193,60,30.0,3946.1696969696973,3885.9333333333334
 test_T2,causal_rarity,source,C17693,86,52,28.0,2.8666666666666667,2869.1666666666665
 test_T2,causal_rarity,source,other computers,15989107,8,2.0,3943.3030303030305,37686.73333333333
@@ -31,3 +39,11 @@ test_T2,multi_source,pair history,seen in 1-5 earlier hours,149960,42,1.0,28.2,1
 test_T2,multi_source,pair history,seen in more than 5,15804129,11,0.0,63.0,40682.933333333334
 test_T2,multi_source,24 h context,both computers active,15895434,57,1.0,121.53333333333333,15862.066666666668
 test_T2,multi_source,24 h context,one or both absent,93759,3,0.0,0.0,50809.6
+test_T2,pair_history,all,all edges,15989193,60,0.0,194.2,2076.866666666667
+test_T2,pair_history,source,C17693,86,52,0.0,0.06666666666666667,1845.3
+test_T2,pair_history,source,other computers,15989107,8,0.0,194.13333333333333,9791.533333333333
+test_T2,pair_history,pair history,never seen before,35104,7,0.0,140.93333333333334,742.0666666666667
+test_T2,pair_history,pair history,seen in 1-5 earlier hours,149960,42,0.0,35.46666666666667,1898.2
+test_T2,pair_history,pair history,seen in more than 5,15804129,11,0.0,17.8,12137.333333333334
+test_T2,pair_history,24 h context,both computers active,15895434,57,0.0,183.0,2034.0666666666666
+test_T2,pair_history,24 h context,one or both absent,93759,3,0.0,11.2,7445.733333333334

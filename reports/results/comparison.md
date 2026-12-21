@@ -2,6 +2,7 @@ Edge-hour results, variant `all`. PR-AUC is the main metric; positives are rare 
 
 | method | T1 pr_auc | T1 roc_auc | T1 precision@100 | T1 precision@1000 | T1 recall@B200 | T2 pr_auc | T2 roc_auc | T2 precision@1000 | T1 PR-AUC x causal_rarity | epochs | best_epoch | val_link_ap |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pair_history | 0.0019 | 0.9739 | 0.0000 | 0.0020 | 0.0150 | 7.4e-04 | 0.9920 | 0.0000 | 1.0761 | 3 | 2 | 0.7648 |
 | causal_rarity | 0.0018 | 0.9874 | 0.0000 | 0.0000 | 0.4100 | 3.9e-04 | 0.9915 | 0.0000 | 1.0000 |  |  |  |
 | fusion_mean | 0.0016 | 0.9489 | 0.0000 | 0.0020 | 0.0100 | 3.0e-04 | 0.9849 | 0.0000 | 0.9212 | 3 | 2 | 0.4646 |
 | novelty | 0.0016 | 0.9789 | 0.0027 | 0.0027 | 0.0047 | 6.5e-05 | 0.9427 | 2.0e-04 | 0.8877 |  |  |  |

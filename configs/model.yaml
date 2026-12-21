@@ -27,6 +27,7 @@ model:
     embedding_dim: 128
     hidden_dim: 128
     dropout: 0.1
+    pair_dim: 0               # 3 = also give the scorer the pair's past connections (PairHistory in src/data/dataset.py)
 
   process:
     vocab_size: 805
