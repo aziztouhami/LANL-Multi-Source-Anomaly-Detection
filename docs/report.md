@@ -10,12 +10,14 @@ network, and compared it with simple rules under a protocol fixed in advance.
 - **The full model does not beat the best rule.** Its PR-AUC on the main test period T1 is 0.0004, against 0.0018 for a rule
   that counts how often two computers connected before. It is about ten times better than random.
 - **Login data carries most of the signal.** A version that reads only logins reaches 0.0016 on T1, and on the second test period T2
-  it exceeds the best rule (0.00056 against 0.00039). Adding the other three sources made detection worse.
+  it exceeds the best rule (0.00056 against 0.00039). Removing any one of the other three sources improved detection.
+- **The way sources are combined matters.** Averaging them or using attention detected attacks better than our concatenation, but
+  neither beat the best rule on T1, and these gains disappear without the main attacking computer.
+- **Giving the model the history of each pair closes the gap.** Told how often and how recently two computers connected before, it
+  matches the rule on T1 (0.0019) and is about twice as good on T2 (0.00074 against 0.00039). We had this idea after seeing
+  the test results, so it needs confirmation on new data.
 - **Being better at the training task did not mean detecting attacks better.** The model learns which connections are unlikely,
   and many harmless connections are unlikely too.
-
-> **Status, 20 December 2026.** Six of the twelve training runs are complete. The leave-one-source-out and fusion runs are still
-> being computed and will be added to section 7.
 
 ## 1. Problem
 
@@ -148,7 +150,7 @@ For each computer, the four vectors are placed side by side and the four presenc
 
 The presence bits let the model tell "no data" from "nothing happened", which matters when flows go missing in T2. This is *late
 fusion*: each source is first understood on its own, then combined. We also implemented two alternatives: averaging the available
-sources, and attention, which learns a weight for each source and computer.
+sources, and attention, which learns a weight for each source and computer. Section 7 compares the three.
 
 ### 3.5 Alignment and temporal memory
 
@@ -176,6 +178,10 @@ For a login from A to B, the scorer reads both memories and their element-wise p
 
 The product highlights what the two computers have in common. A and B occupy different places in the input, so A→B and B→A can get
 different scores. Both directions matter, because an attack has a direction.
+
+**Extension: pair history.** One experiment in section 7 adds three numbers about the pair itself: whether A never connected to B
+before, in how many earlier hours it did, and how long ago the last one was. Only hours before the target hour are counted. The input grows
+from 384 to 387 numbers and the model by 384 parameters, to 943,235. The main model does not have this input.
 
 ### 3.7 One real example
 
@@ -215,7 +221,7 @@ The 45,056 pairs are 4,096 real logins and 40,960 sampled pairs that did not occ
 | 128 numbers everywhere | encoders can be swapped or removed without other changes | the size was not tuned |
 | same encoder weights for all 24 hours | fewer parameters; an event means the same at any hour | no sense of the time of day |
 | encode each hour, then the sequence | an encoded hour can be reused when scoring the next target hour | connections across hours only meet in the GRU |
-| memory per computer, not per pair | it handles pairs never seen before | the history of the pair itself is not given to the scorer |
+| memory per computer, not per pair | it handles pairs never seen before | the history of the pair itself is not given to the scorer (tested in section 7) |
 | residuals, LayerNorm, dropout 0.1 | stable training and some regularisation | more memory |
 
 ## 4. Training
@@ -303,35 +309,79 @@ These observations were made on the test results, after training.
 
 ### Sources and fusion strategies
 
-Every run below has the same budget of three epochs, so the reference is a full model trained for three epochs.
+Every run below has the same budget of three epochs, so the reference is a full model trained for three epochs. Each run
+changes one thing. The pair-history extension has its own section below.
 
-| sources | validation AP (training task) | T1 PR-AUC | T2 PR-AUC |
+| run | validation AP (training task) | T1 PR-AUC | T2 PR-AUC |
 |---|---:|---:|---:|
-| all four | **0.490** | 0.00052 | 0.00015 |
-| authentication only | 0.456 | **0.0016** | **0.00056** |
+| **all four sources, concatenation (reference)** | 0.490 | 0.00052 | 0.00015 |
+| authentication only | 0.456 | 0.0016 | 0.00056 |
 | processes only | 0.330 | 0.00014 | 0.0000057 |
 | network flows only | 0.273 | 0.00028 | 0.0000082 |
 | DNS only | 0.097 | 0.000076 | 0.000021 |
+| without authentication | 0.342 | 0.00043 | 0.000024 |
+| without processes | **0.500** | 0.00073 | 0.00036 |
+| without network flows | 0.473 | 0.00058 | 0.00026 |
+| without DNS | 0.492 | 0.00084 | 0.00034 |
+| fusion by averaging | 0.465 | **0.0016** | 0.00030 |
+| fusion by attention | 0.479 | 0.00091 | **0.00075** |
+| *best baseline (causal_rarity)* | | *0.0018* | *0.00039* |
 
 ![Validation AP, T1 PR-AUC and T2 PR-AUC of each run; the dashed line is the best baseline](../reports/figures/results/report_experiments.png)
 
-- **Authentication carries most of the signal.** Alone, it reaches about three times the T1 PR-AUC of the full model. On T2 it is
-  above the best baseline (0.00056 against 0.00039), but on T1 still slightly below it (0.0016 against 0.0018).
-- **The other sources help the training task but hurt detection.** With all four, the model predicts connections better and ranks
-  attacks worse. Training the full model for ten epochs instead of three shows the same pattern: validation AP rises from
-  0.490 to 0.555 while T1 PR-AUC falls from 0.00052 to 0.0004.
-- **Validation would not have picked this model.** Our selection rule prefers the full model. Authentication only is the
-  better detector in hindsight, so it is an ablation finding, not our selected model.
-- Without C17693 the advantage on T1 disappears (0.0000049 against 0.0000055). Each run used one random seed.
+- **None of these runs beats the best baseline on T1.** Two are above it on T2: authentication only and attention fusion.
+- **Authentication carries most of the signal.** Alone, it reaches about three times the T1 PR-AUC of the reference. Removing it
+  causes the largest drop in validation AP (0.490 to 0.342) and cuts T2 PR-AUC to about a sixth.
+- **Each of the other sources lowers detection.** Removing processes, flows or DNS raises PR-AUC on both test periods. For the
+  training task, only flows clearly help: without them validation AP falls to 0.473, while without processes or DNS it does not fall.
+- **Concatenation is the best fusion for the training task and the worst for detection.** Averaging gives about three times its T1
+  PR-AUC, and attention about five times its T2 PR-AUC. Neither is best on both periods.
+- **Validation would not have picked the best detectors.** Our rule selects on validation AP, which ranks authentication only and both
+  alternative fusions below the reference. It slightly prefers the model without processes (0.500), which is still below the
+  baseline on both periods. Training the full model for ten epochs instead of three shows the same mismatch: validation AP
+  rises to 0.555 while T1 PR-AUC falls to 0.0004.
 
-*Still running: leaving one source out, and two other fusion strategies.*
+**How far to trust these differences.** Each run used one random seed, so small gaps may be chance. The gains also depend on C17693:
+without it, authentication only, averaging and attention are all below the reference on both T1 and T2, and none of these runs beats
+causal_rarity. We therefore report them as experiments and keep the planned model as our main result.
+
+### Giving the scorer the history of the pair
+
+The failure analysis suggested that the scorer lacks what causal_rarity uses: whether, how often and how recently the two
+computers connected before. We added these three numbers to its input (section 3.6) and trained for three epochs.
+
+| model | validation AP | T1 PR-AUC | T2 PR-AUC |
+|---|---:|---:|---:|
+| all four sources (reference) | 0.490 | 0.00052 | 0.00015 |
+| **all four sources + pair history** | **0.765** | **0.0019** | **0.00074** |
+| *causal_rarity* | | *0.0018* | *0.00039* |
+
+To see whether the gaps to causal_rarity could come from the choice of test hours, we resampled whole hours 1,000 times. We also
+counted the red-team connections each method catches when both raise the same number of alerts per day.
+
+| | T1 (200 attacks) | T2 (60 attacks) |
+|---|---:|---:|
+| PR-AUC divided by that of causal_rarity, 95% interval | 0.77 to 1.63 | 1.34 to 2.72 |
+| caught at 1,000 alerts per day: with pair history / causal_rarity | 8 / 0 | 17 / 1 |
+| caught at 6,000 alerts per day: with pair history / causal_rarity | 78 / 82 | 46 / 40 |
+
+- **On T1 the two are equivalent.** The small lead is well within what chance can produce.
+- **On T2 the model is better.** The whole interval is above 1, and at 1,000 alerts per day it catches 17 of the 60 attacks where the rule
+  catches 1.
+- **It is still not usable in practice.** At 200 alerts per day it catches 2 of the 200 attacks on T1 and none of the 60 on T2.
+- **It depends on C17693.** Without that computer it is below causal_rarity on T2 (0.000033 against 0.00011), with only 8 attacks
+  left. On T1 it is slightly above (0.000015 against 0.000013), with only 5.
+
+**This result is exploratory.** We had the idea after studying the test results, so T1 and T2 are no longer independent
+evidence for it. Validation AP, which uses no attack labels, does prefer this model clearly. The model was trained once, and the
+interval does not cover the randomness of training. The planned model therefore remains our main result.
 
 ## 8. Limitations and future work
 
-- The model does not improve on a simple rarity rule. The most direct next step is to tell the edge scorer whether, how often and
-  how recently the two computers connected before. This extension is implemented and tested but not yet trained. We chose it
-  after seeing the test results, so a gain on T1 or T2 would need confirmation on data we have not looked at.
-- Only one full-length run with one random seed was made, and validation was still improving when it ended.
+- The planned model does not improve on a simple rarity rule. The pair-history extension does on T2, but it was chosen after seeing the
+  test results. It should be confirmed with several random seeds and on attacks we have not looked at.
+- Only one full-length run with one random seed was made, and validation was still improving when it ended. The alternative
+  fusions and the pair-history extension were trained for three epochs only.
 - Nearly all red-team events share one source computer, so the results say little about other attackers.
 - Graph messages only flow from the source of a login to its destination. A computer's outgoing logins reach its own vector only as
   counts, without the identity or state of the computers it contacted. This matters because the attacker is a source.
@@ -342,14 +392,18 @@ Every run below has the same budget of three epochs, so the reference is a full 
 
 On this dataset, combining four log sources in one deep model did not detect lateral movement better than a one-line rarity rule.
 The experiments point to two causes. The training task rewards predicting ordinary traffic, which is not the same as recognising
-attacks, and the process, flow and DNS inputs improve that task while diluting the login signal. The login-only result on T2
-suggests that a learned model can add value, but it comes from one run and depends heavily on a single attacking computer.
+attacks, and the process, flow and DNS inputs dilute the login signal, especially when the sources are concatenated.
+
+Giving the scorer the history of each pair brings the model level with the rule on T1 and above it on T2. This suggests that the deep model
+adds value once it also has the simple signal the rule relies on. The evidence is limited: one run, an idea that came from
+the test results, and attacks that mostly start from a single computer.
 
 ## Reproducing the results
 
     python src/train/train.py && python src/train/score.py      # the full model
-    EPOCHS=3 bash scripts/run_experiments.sh single ref loo fusion
-    python src/eval/failure_analysis.py
+    EPOCHS=3 bash scripts/run_experiments.sh single ref loo fusion pair
+    python src/eval/failure_analysis.py --methods causal_rarity multi_source pair_history
+    python src/eval/bootstrap.py                                # confidence intervals
     python src/eval/report_figures.py                           # figures of this report
     streamlit run app/streamlit_app.py                          # interactive results
 

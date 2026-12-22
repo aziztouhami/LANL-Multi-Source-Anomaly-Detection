@@ -156,6 +156,8 @@ because a silent misalignment would mix up computers.
 - **In:** `src [m, 128]`, `dst [m, 128]` (memory vectors of the two endpoints). **Out:** `[m]` logits.
 - **How:** MLP on `[src, dst, src ⊙ dst]` (384 numbers) → 128 → 1. The element-wise product `src ⊙ dst` is a cheap
   similarity signal. Because `src` and `dst` sit in different slots, A→B and B→A get different scores, as they should.
+- **Pair history (off by default):** `--set model.edge_scorer.pair_dim=3` adds three numbers about the pair: never seen, how
+  often, how long ago. `PairHistory` in `src/data/dataset.py` counts only hours before the target hour.
 
 ### 3.9 `multi_source_model.py`: `MultiSourceModel` (everything wired)
 
@@ -246,8 +248,8 @@ Model:
    the model. An embedding of the target hour fed to the edge scorer would tell it "3 a.m. is quiet".
 3. **Cold-start hosts.** Computers absent from all 24 context hours get the same zero vector, so all their edges score
    alike. Option: a learned "unknown host" vector, or give the edge scorer the edge's historical count as an extra input.
-4. **No edge-level history in the scorer.** causal_rarity is a strong signal; the model has to rediscover it. Feeding
-   `log(1 + prior count of A→B)` to the scorer is cheap and probably helps.
+4. **No edge-level history in the default scorer.** causal_rarity is a strong signal; the model has to rediscover it. The
+   `pair_history` run (`edge_scorer.pair_dim: 3`) adds it and scores higher on T1 and T2, see `docs/report.md`, section 7.
 
 Training:
 5. **Speed.** Each step re-encodes 24 context hours with gradients. Options: fewer context hours with gradients (for

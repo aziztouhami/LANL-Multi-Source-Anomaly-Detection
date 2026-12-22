@@ -263,6 +263,7 @@ class MultiSourceModel(nn.Module):
         logits = self.edge_scorer(
             src_embeddings=src_embeddings,
             dst_embeddings=dst_embeddings,
+            pair_features=target.get("pair_features"),
         )
 
         return {

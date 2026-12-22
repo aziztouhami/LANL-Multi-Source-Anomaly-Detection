@@ -27,7 +27,8 @@ BASELINES = {"causal_rarity": "Rarity (causal)", "novelty": "Never seen before",
              "train_rarity": "Rarity (training days)", "random": "Random"}
 RUNS = {"full_short": "All four sources", "only_auth": "Logins only", "only_proc": "Processes only", "only_flows": "Flows only",
         "only_dns": "DNS only", "no_auth": "Without logins", "no_proc": "Without processes", "no_flows": "Without flows",
-        "no_dns": "Without DNS", "fusion_mean": "Fusion: average", "fusion_attention": "Fusion: attention"}
+        "no_dns": "Without DNS", "fusion_mean": "Fusion: average", "fusion_attention": "Fusion: attention",
+        "pair_history": "With pair history"}
 
 
 def training_history() -> pl.DataFrame:

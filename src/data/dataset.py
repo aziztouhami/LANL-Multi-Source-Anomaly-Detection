@@ -213,6 +213,42 @@ class EdgeHistory:
         return self.keys[: np.searchsorted(self.first_hour, t, side="left")]
 
 
+class PairHistory:
+    """How often and how recently a directed pair connected BEFORE hour t, for any pair (also pairs that never did).
+
+    Every (pair, hour) of the windows is one sorted integer, so "hours before t" is a binary search: hours >= t can
+    never be counted. Built from edge lists only; no feature and no fitted statistic is involved.
+    """
+
+    DIM = 3
+    SPAN = 1 << 10                                   # more than the 888 hours of the windows
+
+    def __init__(self, windows_dir: Path = WIN):
+        codes = []
+        for path in sorted((Path(windows_dir) / "hours").glob("hour_*.npz")):
+            hour = int(path.stem.split("_")[1])
+            with np.load(path) as z:
+                hosts, ei = z["host_comp_ids"].astype(np.int64), z["edge_index"]
+            codes.append((hosts[ei[0]] * KEY_MULT + hosts[ei[1]]) * self.SPAN + hour)
+        self.codes = np.sort(np.concatenate(codes)) if codes else np.zeros(0, np.int64)
+
+    def counts(self, t: int, src: np.ndarray, dst: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """(number of earlier hours with this pair, hours since the last one; t + 1 when there is none)"""
+        base = (src.astype(np.int64) * KEY_MULT + dst) * self.SPAN
+        end = np.searchsorted(self.codes, base + t)
+        count = end - np.searchsorted(self.codes, base)
+        since = np.full(len(base), t + 1, np.int64)
+        seen = count > 0
+        since[seen] = t - (self.codes[end[seen] - 1] - base[seen])
+        return count, since
+
+    def features(self, t: int, src: np.ndarray, dst: np.ndarray) -> np.ndarray:
+        """[m, 3] in [0, 1]: never seen, how often, how long ago. Scaled by t because the history keeps growing."""
+        count, since = self.counts(t, src, dst)
+        scale = np.log1p(t + 1)
+        return np.stack([count == 0, np.log1p(count) / scale, np.log1p(since) / scale], axis=1).astype(np.float32)
+
+
 class NegativeSampler:
     """k uniform negatives per positive (destination corrupted among the candidate pool) + k_hist historical negatives
     per positive (edges first seen before t, absent at t). Deterministic in (seed, epoch, t)."""
@@ -267,7 +303,8 @@ class TemporalEdgeDataset(torch.utils.data.Dataset):
 
     def __init__(self, split: str, mode: str = "train", window: int | None = None, cache_size: int | None = None,
                  seed: int = 0, epoch: int = 0, windows_dir: Path = WIN, history_path: Path | None = None,
-                 max_target_positives: int | None = None):
+                 max_target_positives: int | None = None, pair_history: PairHistory | None = None):
+        self.pair_history = pair_history                     # adds target["pair_features"] when given
         if split not in self.SPLITS:
             raise ValueError(split)
         if mode not in ("train", "score"):
@@ -333,6 +370,8 @@ class TemporalEdgeDataset(torch.utils.data.Dataset):
             out["target"] = {"src_comp": torch.from_numpy(tsrc), "dst_comp": torch.from_numpy(tdst), "label": torch.from_numpy(label),
                              "kind": torch.from_numpy(kind), "n_pos": len(src), "n_pos_total": n_all,
                              **{k: v for k, v in neg.items() if k.startswith("n_")}}
+        if self.pair_history is not None:
+            out["target"]["pair_features"] = torch.from_numpy(self.pair_history.features(t, tsrc, tdst))
         # global alignment: union of comp ids involved + index maps
         union = np.unique(np.concatenate([h.host_comp_ids.numpy() for h in context] + [tsrc, tdst]))
         out["comp_union"] = torch.from_numpy(union)

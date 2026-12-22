@@ -1,10 +1,10 @@
 {
   "random_sanity": [
     {
-      "part": "test_T2",
-      "pr_auc": 3.259238682346754e-06,
-      "positive_rate": 3.7525346025906374e-06,
-      "roc_auc": 0.4511699482600672,
+      "part": "test",
+      "pr_auc": 1.2027107336818533e-05,
+      "positive_rate": 1.2160768919806137e-05,
+      "roc_auc": 0.5036655752051945,
       "ok": true
     },
     {
@@ -15,25 +15,32 @@
       "ok": true
     },
     {
-      "part": "test",
-      "pr_auc": 1.2027107336818533e-05,
-      "positive_rate": 1.2160768919806137e-05,
-      "roc_auc": 0.5036655752051945,
+      "part": "test_T2",
+      "pr_auc": 3.259238682346754e-06,
+      "positive_rate": 3.7525346025906374e-06,
+      "roc_auc": 0.4511699482600672,
       "ok": true
     }
   ],
   "methods": [
     "causal_rarity",
     "full_short",
+    "fusion_attention",
+    "fusion_mean",
     "multi_source",
+    "no_auth",
+    "no_dns",
+    "no_flows",
+    "no_proc",
     "novelty",
     "only_auth",
     "only_dns",
     "only_flows",
     "only_proc",
+    "pair_history",
     "random",
     "src_fanout",
     "train_rarity"
   ],
-  "elapsed_sec": 27.1
+  "elapsed_sec": 27.7
 }
